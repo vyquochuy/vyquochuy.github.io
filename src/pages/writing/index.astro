@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Tag from '@/components/Tag.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title={`Writing — ${SITE.name}`}
+  description={`Technical notes and articles by ${SITE.name}.`}
+  canonicalPath="/writing/"
+>
+  <section class="py-16 sm:py-20">
+    <div class="layout-container space-y-6">
+      <Tag variant="accent">Phase 1 Placeholder</Tag>
+      <SectionHeading
+        as="h1"
+        eyebrow="Knowledge Hub"
+        title="Writing"
+        description="Articles, search, and taxonomy pages will be added in Phase 3."
+      />
+    </div>
+  </section>
+</BaseLayout>

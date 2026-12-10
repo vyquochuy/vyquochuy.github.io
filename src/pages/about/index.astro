@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Tag from '@/components/Tag.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description={`Background, skills, and interests of ${SITE.name}.`}
+  canonicalPath="/about/"
+>
+  <section class="py-16 sm:py-20">
+    <div class="layout-container space-y-6">
+      <Tag variant="accent">Phase 1 Placeholder</Tag>
+      <SectionHeading
+        as="h1"
+        eyebrow="Background"
+        title="About"
+        description="Personal background, skills, and contact details will be added in Phase 2."
+      />
+    </div>
+  </section>
+</BaseLayout>

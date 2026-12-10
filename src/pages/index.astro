@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Tag from '@/components/Tag.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.headline}`}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+>
+  <section class="py-16 sm:py-24">
+    <div class="layout-container space-y-8">
+      <div class="space-y-4">
+        <Tag variant="accent">Phase 1 Placeholder</Tag>
+        <SectionHeading
+          as="h1"
+          title={SITE.name}
+          description={`${SITE.headline} — Home page content will be implemented in Phase 2.`}
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/projects/"
+          class="inline-flex min-h-10 items-center rounded-md bg-accent-interactive px-4 py-2 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
+        >
+          View Projects
+        </a>
+        <a
+          href="/writing/"
+          class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+        >
+          Read Writing
+        </a>
+      </div>
+
+      <SocialLinks />
+    </div>
+  </section>
+</BaseLayout>
