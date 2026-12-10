@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none" role="img" aria-label="Placeholder preview for Account Manager project">
+  <rect width="800" height="450" fill="#111A2E" />
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#0B1020" stroke="#4D6BFE" stroke-opacity="0.3" stroke-width="1.5" />
+  <rect x="260" y="72" width="280" height="276" rx="18" fill="#111A2E" stroke="#4D6BFE" stroke-opacity="0.35" stroke-width="1.5" />
+  <path d="M400 120L462 146V194C462 232 435 264 400 278C365 264 338 232 338 194V146L400 120Z" fill="#1A2740" stroke="#8BA6FF" stroke-width="2" />
+  <rect x="382" y="188" width="36" height="30" rx="6" fill="#4D6BFE" fill-opacity="0.75" />
+  <path d="M390 188V178C390 172.477 394.477 168 400 168C405.523 168 410 172.477 410 178V188" stroke="#D9E8FF" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="308" y="302" width="184" height="14" rx="4" fill="#1A2740" />
+  <text x="400" y="400" text-anchor="middle" fill="#8BA6FF" font-family="ui-monospace, monospace" font-size="14">
+    PLACEHOLDER SCREENSHOT — ACCOUNT MANAGER
+  </text>
+</svg>

@@ -6,7 +6,7 @@ Tracked per Honesty Rule #2 (`AGENTS.md`): missing information must remain clear
 
 - **Portrait photo**: None yet. Use a neutral placeholder on `/about/` (no AI-generated portrait).
 - **CV PDF**: None yet. Reserve download location (e.g., `/cv/` or `/assets/cv.pdf`) with a disabled/pending state on `/about/`.
-- **Project screenshots**: None provided yet. Inspect `discord-job-hunt`, `G-scores`, and `vyvychat` repositories in Phase 2 for verified screenshots, or use neutral placeholders.
+- **Project screenshots**: None provided yet. Inspect `discord-job-hunt`, `G-scores`, `vyvychat`, and `Account-Manager` repositories for verified screenshots, or use neutral placeholders.
 
 ## Project Verification Needed (Phase 2)
 
