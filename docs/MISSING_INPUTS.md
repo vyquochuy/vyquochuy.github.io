@@ -29,4 +29,5 @@ Tracked per Honesty Rule #2 (`AGENTS.md`): missing information must remain clear
 
 ## Optional Mascot Companion (Phase 5)
 
-- **Licensed mascot assets**: Owner to place verified assets in `/public/mascot/` alongside `docs/MASCOT_LICENSE.md` (see [docs/MASCOT_LICENSE.template.md](MASCOT_LICENSE.template.md)). Currently using an original minimal inline-SVG placeholder companion (`src/components/mascot/Mascot.astro`).
+- **Pose 1 (`whalechan-coding.webp`)**: Integrated at `public/mascot/whalechan-coding.webp` with license attribution in [docs/MASCOT_LICENSE.md](MASCOT_LICENSE.md).
+- **Remaining Poses (2–5)**: Wave/pointing, thinking/reading, celebrating/success, and coffee/resting poses are pending image-generation quota reset (`429 RESOURCE_EXHAUSTED`).
