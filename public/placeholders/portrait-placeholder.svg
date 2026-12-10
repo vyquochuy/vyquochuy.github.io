@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" role="img" aria-label="Neutral portrait placeholder for Vy Quoc Huy">
+  <rect width="400" height="400" rx="20" fill="#111A2E" />
+  <rect x="8" y="8" width="384" height="384" rx="16" stroke="#4D6BFE" stroke-opacity="0.3" stroke-width="1.5" />
+  <circle cx="200" cy="152" r="56" fill="#1A2740" stroke="#8BA6FF" stroke-opacity="0.4" stroke-width="2" />
+  <path d="M96 320C96 266.981 142.562 224 200 224C257.438 224 304 266.981 304 320" fill="#1A2740" stroke="#8BA6FF" stroke-opacity="0.4" stroke-width="2" />
+  <text x="200" y="362" text-anchor="middle" fill="#8BA6FF" font-family="ui-monospace, monospace" font-size="13">
+    PORTRAIT PLACEHOLDER
+  </text>
+</svg>

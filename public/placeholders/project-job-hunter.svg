@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none" role="img" aria-label="Placeholder preview for Job Hunter project">
+  <rect width="800" height="450" fill="#111A2E" />
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#0B1020" stroke="#4D6BFE" stroke-opacity="0.3" stroke-width="1.5" />
+  <rect x="48" y="56" width="160" height="24" rx="6" fill="#1A2740" />
+  <rect x="48" y="104" width="420" height="18" rx="4" fill="#1A2740" />
+  <rect x="48" y="136" width="320" height="14" rx="4" fill="#1A2740" fill-opacity="0.7" />
+  <rect x="48" y="184" width="220" height="180" rx="10" fill="#111A2E" stroke="#4D6BFE" stroke-opacity="0.25" />
+  <rect x="290" y="184" width="220" height="180" rx="10" fill="#111A2E" stroke="#4D6BFE" stroke-opacity="0.25" />
+  <rect x="532" y="184" width="220" height="180" rx="10" fill="#111A2E" stroke="#4D6BFE" stroke-opacity="0.25" />
+  <text x="400" y="400" text-anchor="middle" fill="#8BA6FF" font-family="ui-monospace, monospace" font-size="14">
+    PLACEHOLDER SCREENSHOT — JOB HUNTER
+  </text>
+</svg>

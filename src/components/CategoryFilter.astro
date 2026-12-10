@@ -1,0 +1,100 @@
+---
+interface Props {
+  categories: readonly string[];
+  activeCategory?: string;
+}
+
+const { categories, activeCategory = 'All' } = Astro.props;
+const options = ['All', ...categories];
+---
+
+<div
+  class="flex flex-wrap items-center gap-2"
+  role="group"
+  aria-label="Filter projects by category"
+  data-category-filter
+>
+  {
+    options.map((cat) => {
+      const slug = cat === 'All' ? 'all' : cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const isActive = cat === activeCategory;
+      return (
+        <a
+          href={`?category=${encodeURIComponent(cat)}`}
+          data-filter-value={cat}
+          data-filter-slug={slug}
+          aria-pressed={isActive ? 'true' : 'false'}
+          class:list={[
+            'inline-flex min-h-10 items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-150',
+            isActive
+              ? 'border-accent bg-accent-tint text-accent-highlight'
+              : 'border-border-subtle bg-surface text-ink-secondary hover:border-border-default hover:bg-elevated hover:text-ink-primary',
+          ]}
+        >
+          {cat}
+        </a>
+      );
+    })
+  }
+</div>
+
+<script>
+  const filterGroup = document.querySelector('[data-category-filter]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const emptyNotice = document.getElementById('projects-empty-filter');
+
+  if (filterGroup && cards.length > 0) {
+    const buttons = Array.from(
+      filterGroup.querySelectorAll<HTMLAnchorElement>('[data-filter-value]')
+    );
+
+    const applyFilter = (selected: string, updateUrl = false) => {
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const raw = card.dataset.categories ?? '';
+        const cats = raw.split(',').map((c) => c.trim());
+        const match = selected === 'All' || cats.includes(selected);
+        card.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filterValue === selected;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('bg-accent-tint', active);
+        btn.classList.toggle('text-accent-highlight', active);
+        btn.classList.toggle('border-border-subtle', !active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('text-ink-secondary', !active);
+      });
+
+      if (emptyNotice) {
+        emptyNotice.hidden = visibleCount > 0;
+      }
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (selected === 'All') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', selected);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    };
+
+    const initialParam = new URLSearchParams(window.location.search).get('category');
+    if (initialParam && buttons.some((b) => b.dataset.filterValue === initialParam)) {
+      applyFilter(initialParam, false);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        const value = btn.dataset.filterValue ?? 'All';
+        applyFilter(value, true);
+      });
+    });
+  }
+</script>

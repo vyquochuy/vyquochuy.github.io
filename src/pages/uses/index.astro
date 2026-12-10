@@ -1,24 +1,52 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Tag from '@/components/Tag.astro';
 import { SITE } from '@/config/site';
+import { USES_CATEGORIES } from '@/data/uses';
 ---
 
 <BaseLayout
   title={`Uses — ${SITE.name}`}
-  description={`Tools, languages, and infrastructure currently used by ${SITE.name}.`}
+  description={`Languages, frameworks, infrastructure, and tools used by ${SITE.name}.`}
   canonicalPath="/uses/"
 >
-  <section class="py-16 sm:py-20">
-    <div class="layout-container space-y-6">
-      <Tag variant="accent">Phase 1 Placeholder</Tag>
+  <section class="py-12 sm:py-16">
+    <div class="layout-container max-w-3xl space-y-10">
       <SectionHeading
         as="h1"
         eyebrow="Toolkit"
         title="Uses"
-        description="Verified daily tools and infrastructure will be added in Phase 2."
+        description="Languages, frameworks, infrastructure, and tools currently in use."
       />
+
+      <div class="space-y-6">
+        {
+          USES_CATEGORIES.map((category) => (
+            <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
+              <div class="space-y-1">
+                <h2 class="font-heading text-lg font-bold text-ink-primary">
+                  {category.title}
+                </h2>
+                {category.description && (
+                  <p class="font-mono text-xs text-ink-muted">{category.description}</p>
+                )}
+              </div>
+              <ul class="grid gap-2 sm:grid-cols-2">
+                {category.items.map((item) => (
+                  <li class="rounded-lg border border-border-subtle bg-base px-3.5 py-2.5 text-sm text-ink-primary">
+                    <span>{item.name}</span>
+                    {item.note && (
+                      <span class="block font-mono text-xs text-ink-muted">
+                        {item.note}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

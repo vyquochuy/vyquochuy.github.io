@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none" role="img" aria-label="Placeholder preview for G-Scores project">
+  <rect width="800" height="450" fill="#111A2E" />
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#0B1020" stroke="#4D6BFE" stroke-opacity="0.3" stroke-width="1.5" />
+  <rect x="64" y="68" width="280" height="22" rx="6" fill="#1A2740" />
+  <rect x="110" y="270" width="90" height="90" rx="6" fill="#1A2740" />
+  <rect x="240" y="200" width="90" height="160" rx="6" fill="#4D6BFE" fill-opacity="0.45" />
+  <rect x="370" y="150" width="90" height="210" rx="6" fill="#4D6BFE" fill-opacity="0.7" />
+  <rect x="500" y="225" width="90" height="135" rx="6" fill="#8BA6FF" fill-opacity="0.45" />
+  <rect x="630" y="285" width="90" height="75" rx="6" fill="#1A2740" />
+  <text x="400" y="400" text-anchor="middle" fill="#8BA6FF" font-family="ui-monospace, monospace" font-size="14">
+    PLACEHOLDER SCREENSHOT — G-SCORES
+  </text>
+</svg>

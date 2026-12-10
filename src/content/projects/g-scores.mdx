@@ -1,0 +1,40 @@
+---
+title: 'G-Scores'
+description: "An examination score lookup and analysis application built around Vietnam's 2024 high school graduation examination dataset (~1,061,605 records)."
+status: 'completed'
+categories:
+  - 'Backend'
+  - 'Data / Tools'
+technologies:
+  - 'Python'
+  - 'FastAPI'
+  - 'SQLAlchemy'
+  - 'PostgreSQL'
+  - 'Redis'
+  - 'React'
+  - 'Vite'
+  - 'TypeScript'
+  - 'Tailwind CSS'
+  - 'Docker'
+featured: true
+thumbnail: '/placeholders/project-g-scores.svg'
+thumbnailAlt: 'Neutral placeholder illustration for G-Scores project'
+github: 'https://github.com/vyquochuy/G-scores'
+demo: 'https://g-scores-amber.vercel.app/'
+order: 2
+---
+
+## Overview
+
+G-Scores is a completed web application for looking up and exploring Vietnam's 2024 high school graduation examination dataset, covering approximately 1,061,605 candidate records.
+
+## Implementation
+
+- **Registration Lookup**: Query individual exam results using an 8-digit registration number (`Số báo danh`), displaying per-subject scores and Group A total where subject data is present.
+- **Score Distribution Analysis**: Aggregates candidate counts and percentages across four score ranges for individual subjects or the full dataset.
+- **Group A Top 10 Ranking**: Ranks the top 10 candidates by combined Mathematics, Physics, and Chemistry scores, using ascending registration number as a deterministic tie-breaker.
+
+## Technology decisions
+
+- **FastAPI + async SQLAlchemy** serves structured lookup and aggregation endpoints backed by PostgreSQL and Redis.
+- **React + Vite + TypeScript + Tailwind CSS** powers the interactive score lookup and statistical views.

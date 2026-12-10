@@ -1,24 +1,205 @@
 ---
+import { FileDown } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import Tag from '@/components/Tag.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
 import { SITE } from '@/config/site';
+
+const siteBase = Astro.site?.toString() ?? SITE.defaultSiteUrl;
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.headline,
+  description: SITE.bio,
+  url: siteBase,
+  email: `mailto:${SITE.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Thu Duc City, Ho Chi Minh City',
+    addressCountry: 'VN',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: SITE.education.institution,
+  },
+  sameAs: SITE.socialLinks
+    .filter((item) => item.external)
+    .map((item) => item.href),
+};
 ---
 
 <BaseLayout
   title={`About — ${SITE.name}`}
-  description={`Background, skills, and interests of ${SITE.name}.`}
+  description={`Academic background, self-assessed technical skills, and career interests of ${SITE.name}.`}
   canonicalPath="/about/"
 >
-  <section class="py-16 sm:py-20">
-    <div class="layout-container space-y-6">
-      <Tag variant="accent">Phase 1 Placeholder</Tag>
-      <SectionHeading
-        as="h1"
-        eyebrow="Background"
-        title="About"
-        description="Personal background, skills, and contact details will be added in Phase 2."
-      />
+  <Fragment slot="head">
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(personJsonLd)}
+    />
+  </Fragment>
+
+  <section class="py-12 sm:py-16">
+    <div class="layout-container max-w-4xl space-y-12">
+      <div class="grid gap-8 sm:grid-cols-[1fr_200px] sm:items-start">
+        <div class="space-y-4">
+          <SectionHeading
+            as="h1"
+            eyebrow="About"
+            title={SITE.name}
+            description={SITE.headline}
+          />
+          <p class="text-base leading-relaxed text-ink-secondary">{SITE.bio}</p>
+          <p class="font-mono text-xs text-ink-muted">{SITE.location}</p>
+        </div>
+
+        <div class="mx-auto w-44 sm:w-full">
+          <div class="overflow-hidden rounded-xl border border-border-subtle bg-surface">
+            <img
+              src={SITE.portrait.src}
+              alt={SITE.portrait.alt}
+              width={400}
+              height={400}
+              loading="eager"
+              decoding="async"
+              class="aspect-square w-full object-cover"
+            />
+          </div>
+          {
+            SITE.portrait.isPlaceholder && (
+              <p class="mt-2 text-center font-mono text-xs text-ink-muted">
+                Neutral placeholder image
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <section aria-labelledby="education-heading" class="space-y-4 border-t border-border-subtle pt-10">
+        <h2 id="education-heading" class="font-heading text-2xl font-bold text-ink-primary">
+          Computer Science Background
+        </h2>
+        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
+          <p class="font-heading text-lg font-semibold text-ink-primary">
+            {SITE.education.institution}
+          </p>
+          <dl class="grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <dt class="font-mono text-xs text-ink-muted uppercase">Major</dt>
+              <dd class="mt-0.5 text-ink-secondary">{SITE.education.major}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs text-ink-muted uppercase">Specialization</dt>
+              <dd class="mt-0.5 text-ink-secondary">{SITE.education.specialization}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs text-ink-muted uppercase">Graduation Eligibility</dt>
+              <dd class="mt-0.5 text-ink-secondary">{SITE.education.graduationEligibility}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs text-ink-muted uppercase">Academic Record</dt>
+              <dd class="mt-0.5 text-ink-secondary">
+                {SITE.education.classification} — GPA {SITE.education.gpa}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills-heading" class="space-y-5 border-t border-border-subtle pt-10">
+        <div class="space-y-2">
+          <h2 id="skills-heading" class="font-heading text-2xl font-bold text-ink-primary">
+            Skills &amp; Learning Areas
+          </h2>
+          <p class="text-sm text-ink-muted">
+            Self-assessed working familiarity rather than formal certifications.
+          </p>
+        </div>
+
+        <div class="grid gap-5">
+          {
+            SITE.skillGroups.map((group) => (
+              <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
+                <h3 class="font-heading text-base font-semibold text-ink-primary">
+                  {group.label}
+                </h3>
+                <ul class="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <li>
+                      <Tag size="md">{skill}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="career-heading" class="space-y-4 border-t border-border-subtle pt-10">
+        <h2 id="career-heading" class="font-heading text-2xl font-bold text-ink-primary">
+          Career Interests
+        </h2>
+        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+          <ul class="grid gap-2 text-sm text-ink-secondary sm:grid-cols-2">
+            {SITE.careerInterests.map((interest) => <li>• {interest}</li>)}
+          </ul>
+          <p class="border-t border-border-subtle pt-4 text-sm text-ink-secondary">
+            {SITE.careerGoalNote}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-contact-heading" class="grid gap-6 border-t border-border-subtle pt-10 sm:grid-cols-2">
+        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
+          <h2 id="cv-contact-heading" class="font-heading text-lg font-bold text-ink-primary">
+            Curriculum Vitae
+          </h2>
+          {
+            SITE.cv.available ? (
+              <a
+                href={SITE.cv.reservedPath}
+                download
+                class="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent-interactive px-4 py-2 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
+              >
+                <FileDown class="h-4 w-4" aria-hidden="true" />
+                <span>Download CV (PDF)</span>
+              </a>
+            ) : (
+              <div class="space-y-2">
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  class="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border-default bg-elevated px-4 py-2 text-sm font-medium text-ink-muted opacity-75"
+                >
+                  <FileDown class="h-4 w-4" aria-hidden="true" />
+                  <span>CV PDF Pending</span>
+                </button>
+                <p class="text-xs text-ink-muted">{SITE.cv.statusNote}</p>
+              </div>
+            )
+          }
+        </div>
+
+        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
+          <h2 class="font-heading text-lg font-bold text-ink-primary">Contact</h2>
+          <p class="text-sm text-ink-secondary">
+            Email:{' '}
+            <a
+              href={`mailto:${SITE.email}`}
+              class="font-mono text-accent-soft hover:text-accent-highlight"
+            >
+              {SITE.email}
+            </a>
+          </p>
+          <SocialLinks showLabels={true} />
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>

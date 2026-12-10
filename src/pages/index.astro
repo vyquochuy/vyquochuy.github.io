@@ -1,9 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
+import { ArrowRight } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Tag from '@/components/Tag.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
+import Tag from '@/components/Tag.astro';
 import { SITE } from '@/config/site';
+import { NOW_DATA } from '@/data/now';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
 ---
 
 <BaseLayout
@@ -11,33 +20,183 @@ import { SITE } from '@/config/site';
   description={SITE.defaultDescription}
   canonicalPath="/"
 >
-  <section class="py-16 sm:py-24">
-    <div class="layout-container space-y-8">
-      <div class="space-y-4">
-        <Tag variant="accent">Phase 1 Placeholder</Tag>
-        <SectionHeading
-          as="h1"
-          title={SITE.name}
-          description={`${SITE.headline} — Home page content will be implemented in Phase 2.`}
-        />
+  <section class="border-b border-border-subtle py-16 sm:py-24">
+    <div class="layout-container max-w-4xl space-y-6">
+      <p class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
+        {SITE.location}
+      </p>
+      <div class="space-y-3">
+        <h1 class="font-heading text-4xl font-bold tracking-tight text-ink-primary sm:text-5xl">
+          {SITE.name}
+        </h1>
+        <p class="font-heading text-xl font-medium text-accent-highlight sm:text-2xl">
+          {SITE.headline}
+        </p>
       </div>
+      <p class="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+        {SITE.bio}
+      </p>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
           href="/projects/"
-          class="inline-flex min-h-10 items-center rounded-md bg-accent-interactive px-4 py-2 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
+          class="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent-interactive px-5 py-2.5 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
         >
-          View Projects
+          <span>View Projects</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
         <a
           href="/writing/"
-          class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+          class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
         >
           Read Writing
         </a>
       </div>
 
-      <SocialLinks />
+      <div class="pt-2">
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="interests-heading" class="border-b border-border-subtle py-14 sm:py-18">
+    <div class="layout-container space-y-8">
+      <SectionHeading
+        eyebrow="Focus"
+        title="Technical Interests"
+        description="Core areas I study and build around across backend systems, AI engineering, and security."
+      />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SITE.technicalInterests.map((item) => (
+            <div class="rounded-xl border border-border-subtle bg-surface p-5 space-y-2">
+              <h3 class="font-heading text-base font-semibold text-ink-primary">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-ink-secondary">{item.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="featured-projects-heading" class="border-b border-border-subtle py-14 sm:py-18">
+    <div class="layout-container space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Selected Work"
+          title="Featured Projects"
+          description="Practical projects built to explore backend systems, data processing, AI workflows, and serverless infrastructure."
+        />
+        <a
+          href="/projects/"
+          class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+        >
+          <span>All projects</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="now-preview-heading" class="border-b border-border-subtle py-14 sm:py-18">
+    <div class="layout-container grid gap-8 lg:grid-cols-2">
+      <div class="space-y-6">
+        <SectionHeading
+          eyebrow="Current Focus"
+          title="Current Explorations"
+          description="A snapshot of what I am actively building and studying right now."
+        />
+        <div class="space-y-4 rounded-xl border border-border-subtle bg-surface p-6">
+          <div>
+            <h3 class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
+              Building
+            </h3>
+            <ul class="mt-2 space-y-2 text-sm text-ink-secondary">
+              {NOW_DATA.building.map((entry) => <li>• {entry}</li>)}
+            </ul>
+          </div>
+          <div class="border-t border-border-subtle pt-4">
+            <h3 class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
+              Exploring
+            </h3>
+            <ul class="mt-2 space-y-2 text-sm text-ink-secondary">
+              {NOW_DATA.exploring.map((entry) => <li>• {entry}</li>)}
+            </ul>
+          </div>
+          <div class="pt-2">
+            <a
+              href="/now/"
+              class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+            >
+              <span>Full Now page</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <SectionHeading
+          eyebrow="Knowledge Hub"
+          title="Latest Writing"
+          description="Engineering notes, experiments, and lessons learned."
+        />
+        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <Tag>Coming in Knowledge Hub</Tag>
+          </div>
+          <p class="text-sm leading-relaxed text-ink-secondary">
+            Technical notes and articles are not published yet. Check back on the Writing page as articles are added.
+          </p>
+          <a
+            href="/writing/"
+            class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+          >
+            <span>Visit Writing</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-contact-heading" class="py-14 sm:py-18">
+    <div class="layout-container grid gap-8 md:grid-cols-2">
+      <div class="space-y-4">
+        <SectionHeading eyebrow="Background" title="About Me" />
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          Computer Science student specializing in Information Security at {SITE.education.institution} (graduation eligibility {SITE.education.graduationEligibility}).
+        </p>
+        <a
+          href="/about/"
+          class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+        >
+          <span>Read background &amp; skills</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        <SectionHeading eyebrow="Reach Out" title="Contact" />
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          Open to connecting about backend engineering, AI engineering, application security, and software engineering projects.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="inline-flex min-h-10 items-center font-mono text-sm text-accent-soft hover:text-accent-highlight"
+          >
+            {SITE.email}
+          </a>
+        </div>
+        <SocialLinks showLabels={true} />
+      </div>
     </div>
   </section>
 </BaseLayout>

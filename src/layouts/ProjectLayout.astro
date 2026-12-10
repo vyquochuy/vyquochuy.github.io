@@ -1,0 +1,161 @@
+---
+import { ArrowLeft, ArrowUpRight, Github } from 'lucide-astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Tag from '@/components/Tag.astro';
+import { SITE } from '@/config/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  relatedArticles?: Array<{ slug: string; title: string; description: string }>;
+}
+
+const { project, relatedArticles = [] } = Astro.props;
+const { data, id } = project;
+
+const statusLabel =
+  data.status === 'completed'
+    ? 'Completed'
+    : data.status === 'in-progress'
+      ? 'In Progress'
+      : 'Planned';
+
+const statusVariant =
+  data.status === 'completed'
+    ? 'completed'
+    : data.status === 'in-progress'
+      ? 'in-progress'
+      : 'default';
+---
+
+<BaseLayout
+  title={`${data.title} — Projects — ${SITE.name}`}
+  description={data.description}
+  canonicalPath={`/projects/${id}/`}
+>
+  <article class="py-12 sm:py-16" data-pagefind-body>
+    <div class="layout-container space-y-10">
+      <div>
+        <a
+          href="/projects/"
+          class="inline-flex min-h-10 items-center gap-2 text-sm text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>Back to Projects</span>
+        </a>
+      </div>
+
+      <header class="max-w-3xl space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <Tag variant={statusVariant} size="md">{statusLabel}</Tag>
+          {data.categories.map((category) => <Tag size="md">{category}</Tag>)}
+          {data.sample && <Tag variant="accent" size="md">Sample</Tag>}
+        </div>
+
+        <h1 class="font-heading text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+          {data.title}
+        </h1>
+
+        <p class="text-lg leading-relaxed text-ink-secondary">{data.description}</p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          {
+            data.github && (
+              <a
+                href={data.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+              >
+                <Github class="h-4 w-4" aria-hidden="true" />
+                <span>Repository</span>
+              </a>
+            )
+          }
+          {
+            data.demo && (
+              <a
+                href={data.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-accent-interactive px-4 py-2 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        data.thumbnail && (
+          <div class="max-w-3xl overflow-hidden rounded-xl border border-border-subtle bg-surface">
+            <img
+              src={data.thumbnail}
+              alt={data.thumbnailAlt ?? `${data.title} preview`}
+              width={800}
+              height={450}
+              loading="eager"
+              decoding="async"
+              class="aspect-video w-full object-cover"
+            />
+          </div>
+        )
+      }
+
+      <section aria-labelledby="tech-stack-heading" class="max-w-3xl space-y-3">
+        <h2
+          id="tech-stack-heading"
+          class="font-heading text-lg font-semibold text-ink-primary"
+        >
+          Verified Technologies
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          {
+            data.technologies.map((tech) => (
+              <li>
+                <Tag size="md">{tech}</Tag>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <div class="prose-article">
+        <slot />
+      </div>
+
+      {
+        relatedArticles.length > 0 && (
+          <section
+            aria-labelledby="related-writing-heading"
+            class="max-w-3xl space-y-4 border-t border-border-subtle pt-8"
+          >
+            <h2
+              id="related-writing-heading"
+              class="font-heading text-xl font-bold text-ink-primary"
+            >
+              Related Writing
+            </h2>
+            <ul class="grid gap-4 sm:grid-cols-2">
+              {relatedArticles.map((article) => (
+                <li>
+                  <a
+                    href={`/writing/${article.slug}/`}
+                    class="block rounded-lg border border-border-subtle bg-surface p-4 transition-colors duration-150 hover:border-border-default hover:bg-elevated"
+                  >
+                    <p class="font-heading text-base font-semibold text-ink-primary">
+                      {article.title}
+                    </p>
+                    <p class="mt-1 text-sm text-ink-secondary">{article.description}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

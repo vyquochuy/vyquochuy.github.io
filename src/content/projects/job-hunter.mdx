@@ -1,0 +1,43 @@
+---
+title: 'Job Hunter'
+description: 'A job discovery and matching platform designed to collect job listings from multiple sources and help users evaluate how well opportunities match their profiles.'
+status: 'in-progress'
+categories:
+  - 'Backend'
+  - 'AI / Engineering'
+technologies:
+  - 'Python'
+  - 'FastAPI'
+  - 'SQLAlchemy'
+  - 'PostgreSQL'
+  - 'pgvector'
+  - 'Redis'
+  - 'TypeScript'
+  - 'React'
+  - 'Vite'
+  - 'Docker'
+featured: true
+thumbnail: '/placeholders/project-job-hunter.svg'
+thumbnailAlt: 'Neutral placeholder illustration for Job Hunter project'
+github: 'https://github.com/vyquochuy/discord-job-hunt'
+demo: 'https://discord-job-hunt.vercel.app/'
+order: 1
+---
+
+## Overview
+
+Job Hunter (`discord-job-hunt`) is an active, in-progress job discovery and matching platform designed to collect IT job listings from multiple sources and evaluate how well opportunities align with candidate profiles.
+
+It combines a job collection pipeline, candidate profile processing, deterministic matching logic, and resume tailoring workflows across a web dashboard and a Discord bot adapter.
+
+## Architecture
+
+- **Backend API & Matching Pipeline**: Built with Python, FastAPI, Pydantic, and async SQLAlchemy (`asyncpg`) backed by PostgreSQL with `pgvector` and Alembic migrations.
+- **Caching & Queueing**: Uses Redis for background coordination and caching.
+- **Web Frontend**: React + Vite + TypeScript dashboard (`frontendv2`).
+- **Multi-channel Adapter**: Includes a `discord-bot` integration alongside the web UI and Docker Compose orchestration.
+
+## Technology decisions
+
+- **FastAPI + SQLAlchemy (async)** provides typed request validation via Pydantic and structured persistence over PostgreSQL and `pgvector`.
+- **Docker Compose** packages the frontend build and backend services for reproducible local setup.

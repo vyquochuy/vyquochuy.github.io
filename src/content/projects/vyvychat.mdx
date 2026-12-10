@@ -1,0 +1,36 @@
+---
+title: 'VyvyChat'
+description: 'An experimental real-time 1-to-1 chat application exploring client-side end-to-end encryption and serverless edge infrastructure on Cloudflare.'
+status: 'completed'
+categories:
+  - 'Backend'
+  - 'Security'
+technologies:
+  - 'TypeScript'
+  - 'Cloudflare Workers'
+  - 'Hono'
+  - 'Cloudflare D1'
+  - 'Cloudflare KV'
+  - 'Durable Objects'
+  - 'React'
+  - 'Vite'
+  - 'Web Crypto API'
+featured: true
+thumbnail: '/placeholders/project-vyvychat.svg'
+thumbnailAlt: 'Neutral placeholder illustration for VyvyChat project'
+github: 'https://github.com/vyquochuy/vyvychat'
+demo: 'https://vyvychat.myvault-service.workers.dev'
+order: 3
+---
+
+## Overview
+
+VyvyChat is a personal learning and experimental project built to explore serverless edge architecture on Cloudflare alongside browser-side cryptographic primitives via the Web Crypto API.
+
+> As documented in the repository, VyvyChat is an educational prototype rather than a production-audited security product, and no formal cryptographic audit is claimed.
+
+## Architecture
+
+- **Edge Backend**: Built with TypeScript and Hono running on Cloudflare Workers.
+- **State & Storage**: Uses Cloudflare D1 for relational metadata, Cloudflare KV for ephemeral/media storage bindings, and Durable Objects for real-time connection coordination.
+- **Client**: Built with React, Vite, TypeScript, and Zustand, performing key operations in the browser with the Web Crypto API.
