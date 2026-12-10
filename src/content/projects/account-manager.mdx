@@ -7,18 +7,18 @@ categories:
   - 'Backend'
 technologies:
   - 'Flutter'
-  - 'Dart'
-  - 'Argon2id'
   - 'AES-256'
+  - 'Argon2id'
+  - 'Cloudflare Workers'
+  - 'Hono'
+  - 'Cloudflare D1'
+  - 'Cloudflare KV'
+  - 'Dart'
   - 'HKDF'
   - "Shamir's Secret Sharing"
   - 'Hive'
   - 'FreeRASP'
   - 'TypeScript'
-  - 'Cloudflare Workers'
-  - 'Hono'
-  - 'Cloudflare D1'
-  - 'Cloudflare KV'
 featured: true
 thumbnail: '/placeholders/project-account-manager.svg'
 thumbnailAlt: 'Neutral placeholder illustration for Account Manager zero-knowledge password vault'
@@ -28,17 +28,22 @@ order: 4
 
 ## Overview
 
-Account Manager (`my_vault`) is an academic graduation thesis project exploring a zero-knowledge password manager where credentials are encrypted on-device before syncing to a remote backend.
+Account Manager (`my_vault`) is a collaborative graduation thesis project developed at HCMUS (`mainhuthuy/Account-Manager`) exploring a zero-knowledge password manager where credentials are encrypted on-device before syncing to a remote backend.
 
-> As documented in the repository, this project was developed for academic research and graduation thesis purposes, and no independent third-party security audit is claimed.
+> As documented in the repository, this project was built for academic research and graduation thesis purposes, and no independent third-party cryptographic audit is claimed.
 
 ## Architecture
 
 - **Mobile Client (`lib/`)**: Built with Flutter (`Dart`), Hive local storage, `flutter_secure_storage` (Android Keystore / iOS Keychain), `local_auth` biometric unlock, and `screen_protector` / `freerasp` runtime checks.
 - **Serverless Sync & Auth (`backend-cloudflare/`)**: Built with TypeScript and Hono on Cloudflare Workers, backed by Cloudflare D1 and Cloudflare KV for email OTP authentication and blind encrypted vault storage.
 
+## Technology decisions
+
+- **On-device Argon2id + HKDF + AES-256** derives the Master Key and subkeys locally so the backend operates solely as a blind encrypted store.
+- **Shamir's Secret Sharing (3-of-5)** enables security-question-backed Master Key recovery without storing plaintext keys on the server.
+- **Cloudflare Workers + Hono + D1/KV** keeps sync and OTP verification lightweight and edge-hosted.
+
 ## Security & Implementation
 
 - **Client-Side Cryptography**: Uses `cryptography` (Argon2id) for Master Key derivation, `crypto` (HMAC-SHA256) for an HKDF key hierarchy, and `encrypt` (AES-256) so plaintext credentials remain on the client device.
-- **Key Recovery**: Implements 3-of-5 Shamir's Secret Sharing (`shamir_secret_plg`) backed by security-question shares for Master Key recovery.
 - **Vault Features**: Includes Standard/Secure folder tiers, a password generator, biometric unlock, and encrypted cross-device sync.

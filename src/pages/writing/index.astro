@@ -67,7 +67,7 @@ const pageArticles = published.slice(0, PAGE_SIZE);
       }
 
       {
-        featured.length > 0 && (
+        featured.length > 0 && published.length > 4 && (
           <section aria-labelledby="featured-writing-heading" class="space-y-6">
             <h2
               id="featured-writing-heading"

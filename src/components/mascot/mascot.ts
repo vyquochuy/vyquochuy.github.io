@@ -114,7 +114,7 @@ export function initMascot(): void {
 
   charBtn.addEventListener('click', () => {
     if (!enabled) return;
-    setState('happy', prefersReduced ? 'Happy coding!' : 'Happy coding!');
+    setState('happy', 'Happy coding!');
     window.clearTimeout(stateResetTimer);
     stateResetTimer = window.setTimeout(() => setState('idle'), 1400);
     scheduleSleep();

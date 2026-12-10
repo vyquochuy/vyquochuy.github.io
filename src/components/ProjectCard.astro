@@ -71,16 +71,20 @@ const statusVariants: Record<typeof data.status, 'completed' | 'in-progress' | '
 
     <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Technologies used">
       {
-        data.technologies.slice(0, 6).map((tech) => (
+        data.technologies.slice(0, 4).map((tech) => (
           <li>
             <Tag>{tech}</Tag>
           </li>
         ))
       }
       {
-        data.technologies.length > 6 && (
+        data.technologies.length > 4 && (
           <li>
-            <Tag>+{data.technologies.length - 6}</Tag>
+            <Tag
+              title={`More technologies: ${data.technologies.slice(4).join(', ')}`}
+            >
+              +{data.technologies.length - 4}
+            </Tag>
           </li>
         )
       }

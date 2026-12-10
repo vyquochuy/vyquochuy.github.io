@@ -3,6 +3,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { SITE } from '@/config/site';
 import { NOW_DATA } from '@/data/now';
+
+const formattedUpdated = new Date(NOW_DATA.lastUpdated).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 ---
 
 <BaseLayout
@@ -20,41 +26,36 @@ import { NOW_DATA } from '@/data/now';
           description="A snapshot of current projects, learning priorities, and near-term goals."
         />
         <p class="font-mono text-xs text-ink-muted">
-          Last updated: {NOW_DATA.lastUpdated}
+          Last updated: <time datetime={NOW_DATA.lastUpdated}>{formattedUpdated}</time>
         </p>
       </div>
 
       <div class="space-y-6">
         <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <h2 class="font-heading text-lg font-bold text-ink-primary">Building</h2>
-          <ul class="space-y-2 text-sm leading-relaxed text-ink-secondary">
-            {NOW_DATA.building.map((item) => <li>• {item}</li>)}
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+            {NOW_DATA.building.map((item) => <li>{item}</li>)}
           </ul>
         </section>
 
         <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <h2 class="font-heading text-lg font-bold text-ink-primary">Learning</h2>
-          <ul class="space-y-2 text-sm leading-relaxed text-ink-secondary">
-            {NOW_DATA.learning.map((item) => <li>• {item}</li>)}
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+            {NOW_DATA.learning.map((item) => <li>{item}</li>)}
           </ul>
         </section>
 
         <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <h2 class="font-heading text-lg font-bold text-ink-primary">Exploring</h2>
-          <ul class="space-y-2 text-sm leading-relaxed text-ink-secondary">
-            {NOW_DATA.exploring.map((item) => <li>• {item}</li>)}
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+            {NOW_DATA.exploring.map((item) => <li>{item}</li>)}
           </ul>
         </section>
 
         <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
-          <h2 class="font-heading text-lg font-bold text-ink-primary">Reading</h2>
-          <p class="text-sm text-ink-muted">{NOW_DATA.readingNote}</p>
-        </section>
-
-        <section class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <h2 class="font-heading text-lg font-bold text-ink-primary">Goals</h2>
-          <ul class="space-y-2 text-sm leading-relaxed text-ink-secondary">
-            {NOW_DATA.goals.map((item) => <li>• {item}</li>)}
+          <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+            {NOW_DATA.goals.map((item) => <li>{item}</li>)}
           </ul>
         </section>
       </div>

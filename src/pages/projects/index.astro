@@ -28,7 +28,7 @@ const featuredProjects = projects.filter((p) => p.data.featured);
       />
 
       {
-        featuredProjects.length > 0 && (
+        featuredProjects.length > 0 && featuredProjects.length < projects.length && (
           <section aria-labelledby="featured-heading" class="space-y-6">
             <h2
               id="featured-heading"
@@ -56,8 +56,10 @@ const featuredProjects = projects.filter((p) => p.data.featured);
           <CategoryFilter categories={PROJECT_CATEGORIES} />
         </div>
 
-        <div class="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => <ProjectCard project={project} />)}
+        <div id="all-projects-grid" class="grid gap-6 md:grid-cols-2">
+          {projects.map((project, idx) => (
+            <ProjectCard project={project} eagerImage={idx < 2} />
+          ))}
         </div>
 
         <p

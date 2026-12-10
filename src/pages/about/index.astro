@@ -145,8 +145,8 @@ const personJsonLd = {
           Career Interests
         </h2>
         <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
-          <ul class="grid gap-2 text-sm text-ink-secondary sm:grid-cols-2">
-            {SITE.careerInterests.map((interest) => <li>• {interest}</li>)}
+          <ul class="grid list-disc gap-2 pl-5 text-sm text-ink-secondary sm:grid-cols-2">
+            {SITE.careerInterests.map((interest) => <li>{interest}</li>)}
           </ul>
           <p class="border-t border-border-subtle pt-4 text-sm text-ink-secondary">
             {SITE.careerGoalNote}
@@ -170,18 +170,9 @@ const personJsonLd = {
                 <span>Download CV (PDF)</span>
               </a>
             ) : (
-              <div class="space-y-2">
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  class="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border-default bg-elevated px-4 py-2 text-sm font-medium text-ink-muted opacity-75"
-                >
-                  <FileDown class="h-4 w-4" aria-hidden="true" />
-                  <span>CV PDF Pending</span>
-                </button>
-                <p class="text-xs text-ink-muted">{SITE.cv.statusNote}</p>
-              </div>
+              <p class="text-sm leading-relaxed text-ink-muted">
+                {SITE.cv.statusNote}
+              </p>
             )
           }
         </div>

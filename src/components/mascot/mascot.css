@@ -52,6 +52,10 @@
   filter: drop-shadow(0 8px 16px rgba(11, 16, 32, 0.38));
 }
 
+:global([data-theme='light']) .mascot-img {
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14));
+}
+
 .mascot-toggle-btn {
   pointer-events: auto;
   display: inline-flex;
@@ -176,9 +180,9 @@
   }
 }
 
-/* Hide character stage on article pages below 1280px so it never overlaps reading area/TOC/Copy */
+/* Hide entire mascot dock below 1280px so it never overlaps mobile content, cards, footer, or article TOC/Copy */
 @media (max-width: 1279px) {
-  :global([data-article-page='true']) .mascot-stage {
-    display: none;
+  .mascot-dock {
+    display: none !important;
   }
 }

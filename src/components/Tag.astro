@@ -2,10 +2,11 @@
 interface Props {
   variant?: 'default' | 'accent' | 'completed' | 'in-progress';
   size?: 'sm' | 'md';
+  title?: string;
   class?: string;
 }
 
-const { variant = 'default', size = 'sm', class: className = '' } = Astro.props;
+const { variant = 'default', size = 'sm', title, class: className = '' } = Astro.props;
 
 const variantClasses: Record<NonNullable<Props['variant']>, string> = {
   default:
@@ -25,6 +26,7 @@ const sizeClasses: Record<NonNullable<Props['size']>, string> = {
 ---
 
 <span
+  title={title}
   class:list={[
     'inline-flex items-center gap-1.5 rounded-full border font-mono font-medium leading-tight',
     variantClasses[variant],

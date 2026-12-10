@@ -10,7 +10,9 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-const filtered = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const filtered = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ ...h, text: h.text.replace(/\s*#\s*$/, '') }));
 ---
 
 {

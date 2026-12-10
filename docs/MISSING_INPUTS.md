@@ -23,9 +23,9 @@ Tracked per Honesty Rule #2 (`AGENTS.md`): missing information must remain clear
 
 ## Deployment & Domain (Phase 4)
 
-- **GitHub repository**: `vyquochuy.github.io` is proposed; verify whether this repository already exists before creating or using it.
-- **Cloudflare Pages project name**: `vyquochuy` (`https://vyquochuy.pages.dev`) is proposed; verify availability before deployment.
-- **Final production `SITE_URL`**: Currently defaulting to `https://vyquochuy.pages.dev` until confirmed.
+- **GitHub repository**: Created at `https://github.com/vyquochuy/vyquochuy.github.io`.
+- **Cloudflare Pages project name**: `vyquochuy-portfolio` (`https://vyquochuy-portfolio.pages.dev`) is proposed; verify availability before deployment.
+- **Final production `SITE_URL`**: Currently defaulting to `https://vyquochuy-portfolio.pages.dev` until confirmed.
 
 ## Optional Mascot Companion (Phase 5)
 

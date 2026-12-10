@@ -40,7 +40,8 @@ const options = ['All', ...categories];
 
 <script>
   const filterGroup = document.querySelector('[data-category-filter]');
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const gridContainer = document.getElementById('all-projects-grid') ?? document;
+  const cards = Array.from(gridContainer.querySelectorAll<HTMLElement>('[data-project-card]'));
   const emptyNotice = document.getElementById('projects-empty-filter');
 
   if (filterGroup && cards.length > 0) {

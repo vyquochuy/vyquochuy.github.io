@@ -44,15 +44,4 @@ export const USES_CATEGORIES: UsesCategory[] = [
     title: 'Productivity Tools',
     items: [{ name: 'Git' }, { name: 'GitHub' }],
   },
-  {
-    title: 'Editors & AI Tools',
-    description:
-      'TODO(owner): Verify exact daily editor and AI assistant setup before final publication.',
-    items: [
-      { name: 'VS Code', note: 'Pending final setup verification' },
-      { name: 'OpenAI Codex', note: 'Pending usage verification' },
-      { name: 'OpenCode', note: 'Pending usage verification' },
-      { name: 'Gemini / Antigravity', note: 'Pending usage verification' },
-    ],
-  },
 ];

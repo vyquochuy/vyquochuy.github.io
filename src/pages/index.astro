@@ -104,7 +104,7 @@ const latestArticles = (
         </a>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2">
         {featuredProjects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
@@ -123,16 +123,16 @@ const latestArticles = (
             <h3 class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
               Building
             </h3>
-            <ul class="mt-2 space-y-2 text-sm text-ink-secondary">
-              {NOW_DATA.building.map((entry) => <li>• {entry}</li>)}
+            <ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-ink-secondary">
+              {NOW_DATA.building.map((entry) => <li>{entry}</li>)}
             </ul>
           </div>
           <div class="border-t border-border-subtle pt-4">
             <h3 class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
               Exploring
             </h3>
-            <ul class="mt-2 space-y-2 text-sm text-ink-secondary">
-              {NOW_DATA.exploring.map((entry) => <li>• {entry}</li>)}
+            <ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-ink-secondary">
+              {NOW_DATA.exploring.map((entry) => <li>{entry}</li>)}
             </ul>
           </div>
           <div class="pt-2">
@@ -206,32 +206,38 @@ const latestArticles = (
 
   <section aria-labelledby="about-contact-heading" class="py-14 sm:py-18">
     <div class="layout-container grid gap-8 md:grid-cols-2">
-      <div class="space-y-4">
-        <SectionHeading eyebrow="Background" title="About Me" />
-        <p class="text-sm leading-relaxed text-ink-secondary">
-          Computer Science student specializing in Information Security at {SITE.education.institution} (graduation eligibility {SITE.education.graduationEligibility}).
-        </p>
-        <a
-          href="/about/"
-          class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
-        >
-          <span>Read background &amp; skills</span>
-          <ArrowRight class="h-4 w-4" aria-hidden="true" />
-        </a>
+      <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+        <div class="space-y-4">
+          <SectionHeading eyebrow="Background" title="About Me" />
+          <p class="text-sm leading-relaxed text-ink-secondary">
+            Computer Science (Information Security specialization) at {SITE.education.institution} (graduation eligibility {SITE.education.graduationEligibility}).
+          </p>
+        </div>
+        <div>
+          <a
+            href="/about/"
+            class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+          >
+            <span>Read background &amp; skills</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
-      <div class="space-y-4">
-        <SectionHeading eyebrow="Reach Out" title="Contact" />
-        <p class="text-sm leading-relaxed text-ink-secondary">
-          Open to connecting about backend engineering, AI engineering, application security, and software engineering projects.
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href={`mailto:${SITE.email}`}
-            class="inline-flex min-h-10 items-center font-mono text-sm text-accent-soft hover:text-accent-highlight"
-          >
-            {SITE.email}
-          </a>
+      <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+        <div class="space-y-4">
+          <SectionHeading eyebrow="Reach Out" title="Contact" />
+          <p class="text-sm leading-relaxed text-ink-secondary">
+            Open to connecting about backend engineering, AI engineering, application security, and software engineering projects.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${SITE.email}`}
+              class="inline-flex min-h-10 items-center font-mono text-sm text-accent-soft hover:text-accent-highlight"
+            >
+              {SITE.email}
+            </a>
+          </div>
         </div>
         <SocialLinks showLabels={true} />
       </div>
