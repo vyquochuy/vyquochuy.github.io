@@ -26,6 +26,7 @@ const {
 const siteBase = Astro.site?.toString() ?? SITE.defaultSiteUrl;
 const resolvedPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(resolvedPath, siteBase).toString();
+const ogImageUrl = new URL('/og-default.png', siteBase).toString();
 ---
 
 <!doctype html>
@@ -66,6 +67,15 @@ const canonicalUrl = new URL(resolvedPath, siteBase).toString();
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} — ${SITE.headline}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link
       rel="preload"

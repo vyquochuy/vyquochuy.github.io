@@ -9,7 +9,7 @@
 2. **Tailwind CSS v4 via `@tailwindcss/vite` + CSS Variable Tokens**
    - Mapped `src/styles/tokens.css` custom properties into Tailwind v4 `@theme inline` inside `src/styles/global.css`.
    - Dark theme is the `:root` default (`#0B1020`, `#111A2E`, `#1A2740`, `#F0F4FF`, `#A6B2CC`, `#71809E`, `#4D6BFE`); `[data-theme='light']` defines a high-contrast editorial light theme (`#F8FAFC`, `#FFFFFF`, `#EEF2F8`, `#0F172A`, `#334155`, `#52607A`, `#2F4FE0`).
-   - Kept exact dark-mode token hex values from `AGENTS.md`. Full WCAG AA contrast audit across all surface/text pairings is scheduled for Phase 4 (note: `--text-muted: #71809E` on `#111A2E` may need subtle adjustment or restricted usage to guarantee >= 4.5:1 if used for normal body text).
+   - Kept exact dark-mode token hex values from `AGENTS.md`, with one WCAG 2.2 AA adjustment in Phase 4: `--text-muted` was updated from `#71809E` to `#8292B0` so muted text passes `>= 4.5:1` on `--bg-base` (`6.03:1`), `--bg-surface` (`5.52:1`), and `--bg-elevated` (`4.75:1`), whereas `#71809E` measured `4.36:1` on surface and `3.75:1` on elevated.
    - Filled primary buttons use `--accent-interactive` (`#3964FE` in dark, `#2340C8` in light) with `#FFFFFF` text so contrast passes WCAG AA (`4.74:1` in dark vs `4.33:1` on `#4D6BFE`), while `--accent-primary` (`#4D6BFE`) is reserved for borders, eyebrow accents, and non-text highlights.
    - Added a minimal inline-branded `public/favicon.svg` so browsers and Lighthouse do not hit a 404 on `/favicon.ico`.
 
