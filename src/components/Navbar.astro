@@ -1,0 +1,237 @@
+---
+import { Menu, X } from 'lucide-astro';
+import { SITE } from '@/config/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const currentPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+function isActive(href: string): boolean {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-border-subtle bg-base/90 backdrop-blur-md"
+>
+  <div class="layout-container flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="font-heading text-base font-bold tracking-tight text-ink-primary transition-colors duration-150 hover:text-accent-soft"
+    >
+      {SITE.name}
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {
+        SITE.navLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150',
+                active
+                  ? 'bg-accent-tint text-accent-highlight'
+                  : 'text-ink-secondary hover:bg-surface hover:text-ink-primary',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+      <div class="ml-2 pl-2 border-l border-border-subtle">
+        <ThemeToggle />
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <ThemeToggle />
+      <button
+        type="button"
+        id="mobile-nav-open"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
+      >
+        <Menu class="h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-nav-backdrop"
+  class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs md:hidden"
+  aria-hidden="true"
+>
+</div>
+
+<div
+  id="mobile-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  hidden
+  class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col border-l border-border-default bg-surface p-6 shadow-lg md:hidden"
+>
+  <div class="flex items-center justify-between border-b border-border-subtle pb-4">
+    <span class="font-heading text-base font-bold text-ink-primary">{SITE.name}</span>
+    <button
+      type="button"
+      id="mobile-nav-close"
+      aria-label="Close navigation menu"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-base text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary cursor-pointer"
+    >
+      <X class="h-5 w-5" aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav aria-label="Mobile primary navigation" class="mt-6 flex flex-col gap-1">
+    {
+      SITE.navLinks.map((link) => {
+        const active = isActive(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-md px-3 py-2.5 text-base font-medium transition-colors duration-150',
+              active
+                ? 'bg-accent-tint text-accent-highlight'
+                : 'text-ink-secondary hover:bg-elevated hover:text-ink-primary',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })
+    }
+    <div class="mt-4 border-t border-border-subtle pt-4">
+      {
+        SITE.footerLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'block rounded-md px-3 py-2.5 text-base font-medium transition-colors duration-150',
+                active
+                  ? 'bg-accent-tint text-accent-highlight'
+                  : 'text-ink-secondary hover:bg-elevated hover:text-ink-primary',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </div>
+  </nav>
+</div>
+
+<script>
+  const THEME_KEY = 'theme';
+
+  function getCurrentTheme(): 'dark' | 'light' {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function syncThemeButtons(theme: 'dark' | 'light') {
+    const isLight = theme === 'light';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark theme' : 'Switch to light theme'
+      );
+    });
+  }
+
+  function applyTheme(theme: 'dark' | 'light') {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Storage may be unavailable in restricted contexts
+    }
+    syncThemeButtons(theme);
+  }
+
+  syncThemeButtons(getCurrentTheme());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = getCurrentTheme() === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+    });
+  });
+
+  // Mobile navigation drawer with focus trap, Escape, and focus restoration
+  const openBtn = document.getElementById('mobile-nav-open');
+  const closeBtn = document.getElementById('mobile-nav-close');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+
+  if (openBtn && closeBtn && drawer && backdrop) {
+    const getFocusable = () =>
+      Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    const openDrawer = () => {
+      drawer.hidden = false;
+      backdrop.classList.remove('hidden');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      backdrop.classList.add('hidden');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDrawer();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+</script>

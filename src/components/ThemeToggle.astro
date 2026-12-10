@@ -1,0 +1,32 @@
+---
+import { Moon, Sun } from 'lucide-astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to light theme"
+  aria-pressed="false"
+  class:list={[
+    'inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer',
+    className,
+  ]}
+>
+  <Sun class="hidden h-4 w-4 theme-icon-sun" aria-hidden="true" />
+  <Moon class="h-4 w-4 theme-icon-moon" aria-hidden="true" />
+</button>
+
+<style>
+  :global([data-theme='light']) .theme-icon-sun {
+    display: block;
+  }
+  :global([data-theme='light']) .theme-icon-moon {
+    display: none;
+  }
+</style>
