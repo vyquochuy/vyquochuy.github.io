@@ -29,5 +29,5 @@ Tracked per Honesty Rule #2 (`AGENTS.md`): missing information must remain clear
 
 ## Optional Mascot Companion (Phase 5)
 
-- **Pose 1 (`whalechan-coding.webp`)**: Integrated at `public/mascot/whalechan-coding.webp` with license attribution in [docs/MASCOT_LICENSE.md](MASCOT_LICENSE.md).
-- **Remaining Poses (2–5)**: Wave/pointing, thinking/reading, celebrating/success, and coffee/resting poses are pending image-generation quota reset (`429 RESOURCE_EXHAUSTED`).
+- **Poses 1, 2 & 4 (`whalechan-coding.webp`, `whalechan-wave.webp`, `whalechan-celebrate.webp`)**: Integrated in `public/mascot/` with license attribution in [docs/MASCOT_LICENSE.md](MASCOT_LICENSE.md).
+- **Remaining Poses (3 & 5)**: Thinking/reading and coffee/resting poses are pending image-generation server capacity (`503 UNAVAILABLE`).

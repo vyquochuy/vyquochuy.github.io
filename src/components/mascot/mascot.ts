@@ -4,6 +4,13 @@ const IDLE_SLEEP_MS = 35_000;
 
 type MascotState = 'idle' | 'greeting' | 'happy' | 'sleeping';
 
+const POSE_SRC: Record<MascotState, string> = {
+  idle: '/mascot/whalechan-coding.webp',
+  greeting: '/mascot/whalechan-wave.webp',
+  happy: '/mascot/whalechan-celebrate.webp',
+  sleeping: '/mascot/whalechan-coding.webp',
+};
+
 function safeGetLocal(key: string): string | null {
   try {
     return window.localStorage.getItem(key);
@@ -42,6 +49,7 @@ export function initMascot(): void {
   const toggleBtn = document.getElementById('mascot-toggle') as HTMLButtonElement | null;
   const charBtn = document.getElementById('mascot-character-btn') as HTMLButtonElement | null;
   const bubble = document.getElementById('mascot-bubble');
+  const imgEl = charBtn?.querySelector<HTMLImageElement>('.mascot-img') ?? null;
 
   if (!dock || !stage || !toggleBtn || !charBtn) return;
 
@@ -73,6 +81,12 @@ export function initMascot(): void {
 
   const setState = (next: MascotState, bubbleText: string | null = null) => {
     dock.dataset.state = next;
+    if (imgEl) {
+      const nextSrc = POSE_SRC[next];
+      if (imgEl.getAttribute('src') !== nextSrc) {
+        imgEl.setAttribute('src', nextSrc);
+      }
+    }
     setBubble(bubbleText);
   };
 
