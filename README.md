@@ -1,4 +1,4 @@
-# Vy Quoc Huy — Portfolio & Knowledge Hub
+# Vy Quoc Huy — Portfolio
 
 Static-first personal engineering portfolio and technical blog built with **Astro 5**, **TypeScript (strict)**, **Tailwind CSS v4**, **MDX**, **Shiki**, **Pagefind**, and **Mermaid** (lazy-loaded only on pages with diagrams), targeting **Cloudflare Pages**.
 
