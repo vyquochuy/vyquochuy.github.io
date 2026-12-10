@@ -24,9 +24,9 @@ Tracked per Honesty Rule #2 (`AGENTS.md`): missing information must remain clear
 ## Deployment & Domain (Phase 4)
 
 - **GitHub repository**: `vyquochuy.github.io` is proposed; verify whether this repository already exists before creating or using it.
-- **Cloudflare Pages project name**: `vyquochuy-portfolio` (`https://vyquochuy-portfolio.pages.dev`) is proposed; verify availability before deployment.
-- **Final production `SITE_URL`**: Currently defaulting to `https://vyquochuy-portfolio.pages.dev` until confirmed.
+- **Cloudflare Pages project name**: `vyquochuy` (`https://vyquochuy.pages.dev`) is proposed; verify availability before deployment.
+- **Final production `SITE_URL`**: Currently defaulting to `https://vyquochuy.pages.dev` until confirmed.
 
 ## Optional Mascot Companion (Phase 5)
 
-- **Licensed mascot assets**: Owner to place verified assets in `/public/mascot/` alongside `docs/MASCOT_LICENSE.md` (artist name, source URL, license/permission proof, required credit text). If absent, Phase 5 uses a neutral placeholder.
+- **Licensed mascot assets**: Owner to place verified assets in `/public/mascot/` alongside `docs/MASCOT_LICENSE.md` (see [docs/MASCOT_LICENSE.template.md](MASCOT_LICENSE.template.md)). Currently using an original minimal inline-SVG placeholder companion (`src/components/mascot/Mascot.astro`).

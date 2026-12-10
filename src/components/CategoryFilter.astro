@@ -23,7 +23,7 @@ const options = ['All', ...categories];
           href={`?category=${encodeURIComponent(cat)}`}
           data-filter-value={cat}
           data-filter-slug={slug}
-          aria-pressed={isActive ? 'true' : 'false'}
+          aria-current={isActive ? 'true' : undefined}
           class:list={[
             'inline-flex min-h-10 items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-150',
             isActive
@@ -60,7 +60,11 @@ const options = ['All', ...categories];
 
       buttons.forEach((btn) => {
         const active = btn.dataset.filterValue === selected;
-        btn.setAttribute('aria-pressed', String(active));
+        if (active) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
         btn.classList.toggle('border-accent', active);
         btn.classList.toggle('bg-accent-tint', active);
         btn.classList.toggle('text-accent-highlight', active);

@@ -1,0 +1,206 @@
+/* Optional removable mascot module styles */
+
+.mascot-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.mascot-dock[data-hidden='true'] {
+  display: none;
+}
+
+:global([data-nav-open='true']) .mascot-dock,
+:global([data-search-open='true']) .mascot-dock {
+  display: none;
+}
+
+.mascot-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.mascot-character-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9999px;
+}
+
+.mascot-svg {
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(11, 16, 32, 0.35));
+}
+
+.mascot-toggle-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.mascot-toggle-btn:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.mascot-bubble {
+  margin-bottom: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Eye & fin states */
+.mascot-eye-closed {
+  display: none;
+}
+
+.mascot-zzz {
+  opacity: 0;
+}
+
+.mascot-dock[data-state='sleeping'] .mascot-eye-open {
+  display: none;
+}
+
+.mascot-dock[data-state='sleeping'] .mascot-eye-closed {
+  display: inline;
+}
+
+.mascot-dock[data-state='sleeping'] .mascot-zzz {
+  opacity: 1;
+}
+
+/* Subtle CSS animations (disabled under prefers-reduced-motion) */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mascot-bounce {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-8px) scale(1.04);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.98);
+  }
+}
+
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-18deg);
+  }
+  65% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+.mascot-dock[data-state='idle'] .mascot-body-group {
+  animation: mascot-float 3.4s ease-in-out infinite;
+}
+
+.mascot-dock[data-state='idle'] .mascot-eye-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 4.5s ease-in-out infinite;
+}
+
+.mascot-dock[data-state='greeting'] .mascot-fin-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: mascot-wave 0.65s ease-in-out 3;
+}
+
+.mascot-dock[data-state='happy'] .mascot-body-group {
+  animation: mascot-bounce 0.55s ease-in-out 2;
+}
+
+.mascot-dock[data-state='sleeping'] .mascot-body-group {
+  animation: mascot-breathe 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-dock .mascot-body-group,
+  .mascot-dock .mascot-eye-open,
+  .mascot-dock .mascot-fin-right {
+    animation: none !important;
+  }
+}
+
+/* Hide character stage on article pages below 1280px so it never overlaps reading area/TOC/Copy */
+@media (max-width: 1279px) {
+  :global([data-article-page='true']) .mascot-stage {
+    display: none;
+  }
+}
