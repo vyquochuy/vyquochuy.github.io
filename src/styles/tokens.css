@@ -1,0 +1,144 @@
+/* Design tokens: dark-first editorial engineering palette + light theme */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-base: #0b1020;
+  --bg-surface: #111a2e;
+  --bg-elevated: #1a2740;
+
+  /* Typography colors */
+  --text-primary: #f0f4ff;
+  --text-secondary: #a6b2cc;
+  --text-muted: #71809e;
+  --text-on-accent: #ffffff;
+
+  /* Accent colors */
+  --accent-primary: #4d6bfe;
+  --accent-interactive: #3964fe;
+  --accent-interactive-hover: #2e56ea;
+  --accent-soft: #8ba6ff;
+  --accent-highlight: #b8ccff;
+  --accent-tint: rgba(77, 107, 254, 0.14);
+
+  /* Status colors */
+  --status-completed-bg: rgba(16, 185, 129, 0.14);
+  --status-completed-text: #6ee7b7;
+  --status-completed-border: rgba(16, 185, 129, 0.32);
+  --status-progress-bg: rgba(77, 107, 254, 0.16);
+  --status-progress-text: #b8ccff;
+  --status-progress-border: rgba(139, 166, 255, 0.35);
+
+  /* Mascot tokens (reserved for Phase 5) */
+  --mascot-deep: #152d61;
+  --mascot-blue: #4d6bfe;
+  --mascot-ice: #a9c7ff;
+  --mascot-white: #d9e8ff;
+
+  /* Borders */
+  --border-subtle: rgba(240, 244, 255, 0.08);
+  --border-default: rgba(240, 244, 255, 0.14);
+  --border-strong: rgba(240, 244, 255, 0.24);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(4, 8, 20, 0.35);
+  --shadow-md: 0 8px 24px rgba(4, 8, 20, 0.42);
+  --shadow-lg: 0 16px 40px rgba(4, 8, 20, 0.55);
+
+  /* Typography families */
+  --font-heading: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* Spacing scale (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Layout widths */
+  --max-width-layout: 1160px;
+  --max-width-prose: 720px;
+
+  /* Breakpoints (reference) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* Motion durations */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52607a;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #2f4fe0;
+  --accent-interactive: #2340c8;
+  --accent-interactive-hover: #1d36b0;
+  --accent-soft: #2f4fe0;
+  --accent-highlight: #1e3a8a;
+  --accent-tint: rgba(47, 79, 224, 0.1);
+
+  --status-completed-bg: rgba(5, 150, 105, 0.1);
+  --status-completed-text: #047857;
+  --status-completed-border: rgba(5, 150, 105, 0.28);
+  --status-progress-bg: rgba(47, 79, 224, 0.1);
+  --status-progress-text: #2340c8;
+  --status-progress-border: rgba(47, 79, 224, 0.28);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
