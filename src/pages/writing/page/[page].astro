@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { SITE } from '@/config/site';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 12;
+  const published = (
+    await getCollection('writing', ({ data }) => !data.draft)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  const totalPages = Math.ceil(published.length / PAGE_SIZE);
+  const paths = [];
+  for (let page = 2; page <= totalPages; page += 1) {
+    const start = (page - 1) * PAGE_SIZE;
+    paths.push({
+      params: { page: String(page) },
+      props: {
+        page,
+        totalPages,
+        articles: published.slice(start, start + PAGE_SIZE),
+      },
+    });
+  }
+  return paths;
+}
+
+const { page, totalPages, articles } = Astro.props;
+---
+
+<BaseLayout
+  title={`Writing (Page ${page}) — ${SITE.name}`}
+  description={`Archive page ${page} of technical writing by ${SITE.name}.`}
+  canonicalPath={`/writing/page/${page}/`}
+>
+  <section class="py-12 sm:py-16">
+    <div class="layout-container space-y-8">
+      <SectionHeading
+        as="h1"
+        eyebrow="Knowledge Hub"
+        title={`Writing — Page ${page}`}
+        description={`Showing page ${page} of ${totalPages}.`}
+      />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+
+      <div class="flex items-center justify-between pt-4">
+        <a
+          href={page === 2 ? '/writing/' : `/writing/page/${page - 1}/`}
+          class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-4 py-2 text-sm text-ink-primary hover:bg-elevated"
+        >
+          Previous Page
+        </a>
+        {
+          page < totalPages && (
+            <a
+              href={`/writing/page/${page + 1}/`}
+              class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-4 py-2 text-sm text-ink-primary hover:bg-elevated"
+            >
+              Next Page
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

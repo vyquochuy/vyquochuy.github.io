@@ -210,3 +210,80 @@
   font-size: 0.875em;
   color: var(--text-primary);
 }
+
+/* Heading anchor links */
+.prose-article .heading-anchor {
+  margin-left: 0.45rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.prose-article h2:hover .heading-anchor,
+.prose-article h3:hover .heading-anchor,
+.prose-article h4:hover .heading-anchor,
+.prose-article .heading-anchor:focus-visible {
+  opacity: 1;
+  color: var(--accent-soft);
+}
+
+/* Shiki dual-theme code blocks + copy button wrapper */
+.code-block-wrapper {
+  position: relative;
+  margin-block: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.prose-article pre.astro-code {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  background-color: var(--shiki-dark-bg);
+  color: var(--shiki-dark);
+}
+
+.prose-article pre.astro-code span {
+  color: var(--shiki-dark);
+}
+
+[data-theme='light'] .prose-article pre.astro-code {
+  background-color: var(--shiki-light-bg);
+  color: var(--shiki-light);
+}
+
+[data-theme='light'] .prose-article pre.astro-code span {
+  color: var(--shiki-light);
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.code-copy-btn:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+

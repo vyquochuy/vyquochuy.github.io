@@ -13,6 +13,12 @@ const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
 );
 const featuredProjects = allProjects.filter((p) => p.data.featured);
+
+const latestArticles = (
+  await getCollection('writing', ({ data }) => !data.draft)
+)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 ---
 
 <BaseLayout
@@ -148,12 +154,44 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
           description="Engineering notes, experiments, and lessons learned."
         />
         <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
-          <div class="flex items-center gap-2">
-            <Tag>Coming in Knowledge Hub</Tag>
-          </div>
-          <p class="text-sm leading-relaxed text-ink-secondary">
-            Technical notes and articles are not published yet. Check back on the Writing page as articles are added.
-          </p>
+          {
+            latestArticles.length === 0 ? (
+              <>
+                <div class="flex items-center gap-2">
+                  <Tag>No Published Articles Yet</Tag>
+                </div>
+                <p class="text-sm leading-relaxed text-ink-secondary">
+                  Technical notes and articles are not published yet. Check back on the Writing page as articles are added.
+                </p>
+              </>
+            ) : (
+              <ul class="divide-y divide-border-subtle">
+                {latestArticles.map((article) => (
+                  <li class="py-3 first:pt-0 last:pb-0">
+                    <a
+                      href={`/writing/${article.id}/`}
+                      class="group block space-y-1"
+                    >
+                      <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+                        <span class="text-accent-soft">{article.data.category}</span>
+                        {article.data.sample && <Tag variant="accent">Sample</Tag>}
+                        <span>
+                          {article.data.date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                        </span>
+                      </div>
+                      <p class="font-heading text-base font-semibold text-ink-primary transition-colors duration-150 group-hover:text-accent-soft">
+                        {article.data.title}
+                      </p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
           <a
             href="/writing/"
             class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"

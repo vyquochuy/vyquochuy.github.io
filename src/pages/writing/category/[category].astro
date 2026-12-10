@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { SITE } from '@/config/site';
+import { slugify } from '@/utils/slug';
+
+export async function getStaticPaths() {
+  const published = (
+    await getCollection('writing', ({ data }) => !data.draft)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  const byCategory = new Map<string, { label: string; articles: typeof published }>();
+  for (const article of published) {
+    const slug = slugify(article.data.category);
+    const existing = byCategory.get(slug);
+    if (existing) {
+      existing.articles.push(article);
+    } else {
+      byCategory.set(slug, { label: article.data.category, articles: [article] });
+    }
+  }
+
+  return Array.from(byCategory.entries()).map(([category, group]) => ({
+    params: { category },
+    props: {
+      categoryLabel: group.label,
+      articles: group.articles,
+    },
+  }));
+}
+
+const { category } = Astro.params;
+const { categoryLabel, articles } = Astro.props;
+---
+
+<BaseLayout
+  title={`${categoryLabel} — Writing — ${SITE.name}`}
+  description={`Articles in ${categoryLabel} on ${SITE.name}'s Knowledge Hub.`}
+  canonicalPath={`/writing/category/${category}/`}
+>
+  <section class="py-12 sm:py-16">
+    <div class="layout-container space-y-8">
+      <div>
+        <a
+          href="/writing/"
+          class="inline-flex min-h-10 items-center gap-2 text-sm text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>All Writing</span>
+        </a>
+      </div>
+
+      <SectionHeading
+        as="h1"
+        eyebrow="Category"
+        title={categoryLabel}
+        description={`${articles.length} published article${articles.length === 1 ? '' : 's'} in this category.`}
+      />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

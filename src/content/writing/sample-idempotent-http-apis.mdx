@@ -1,0 +1,67 @@
+---
+title: 'Sample: Designing Idempotent HTTP Write Endpoints'
+description: 'A sample engineering note demonstrating Shiki dual-theme code blocks, callouts, table of contents, and heading anchor links.'
+date: 2026-11-15
+category: 'Engineering Notes'
+tags:
+  - 'api-design'
+  - 'backend'
+draft: false
+featured: true
+sample: true
+references:
+  - title: 'Stripe API Documentation: Idempotent Requests'
+    url: 'https://docs.stripe.com/api/idempotent_requests'
+  - title: 'IETF Draft: The Idempotency-Key HTTP Header Field'
+    url: 'https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/'
+---
+import Callout from '@/components/mdx/Callout.astro';
+
+<Callout type="note" title="Sample Article">
+  This is a generic sample article included to verify code highlighting, callouts, table of contents, and Pagefind indexing. It does not represent personal project claims and can be deleted once real articles are written.
+</Callout>
+
+## Why Idempotency Matters
+
+Network timeouts leave clients unsure whether a `POST` request succeeded on the server or failed before reaching persistence. Without an idempotency mechanism, blind retries can create duplicate records or double charges.
+
+### Key Semantics
+
+An idempotent write endpoint ensures that repeating the same logical operation with the same `Idempotency-Key` produces the same outcome as executing it once.
+
+## Request Lifecycle Pattern
+
+A standard server-side pattern stores a hash of the request payload alongside the `Idempotency-Key` in a transactional database table:
+
+```sql
+CREATE TABLE idempotency_keys (
+  key TEXT PRIMARY KEY,
+  request_hash TEXT NOT NULL,
+  response_status INTEGER,
+  response_body JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
+
+### Handling Concurrent Retries
+
+If two identical requests arrive concurrently before the first completes, the second request should either wait briefly or return `409 Conflict` rather than running duplicate side effects.
+
+```typescript
+export interface IdempotencyRecord {
+  key: string;
+  requestHash: string;
+  responseStatus: number | null;
+}
+
+export function isPayloadMismatch(
+  existing: IdempotencyRecord,
+  incomingHash: string
+): boolean {
+  return existing.requestHash !== incomingHash;
+}
+```
+
+<Callout type="tip" title="Validate Payload Fingerprints">
+  Always compare the incoming request hash against the stored `request_hash` so accidental reuse of an old key with different parameters fails fast with `422 Unprocessable Entity` or `409 Conflict`.
+</Callout>

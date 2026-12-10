@@ -12,8 +12,23 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+const publishedWriting = await getCollection('writing', ({ data }) => !data.draft);
+const explicitIds = new Set(project.data.relatedArticles ?? []);
+const relatedArticles = publishedWriting
+  .filter(
+    (article) =>
+      explicitIds.has(article.id) ||
+      (article.data.relatedProjects ?? []).includes(project.id)
+  )
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((article) => ({
+    slug: article.id,
+    title: article.data.title,
+    description: article.data.description,
+  }));
 ---
 
-<ProjectLayout project={project}>
+<ProjectLayout project={project} relatedArticles={relatedArticles}>
   <Content />
 </ProjectLayout>

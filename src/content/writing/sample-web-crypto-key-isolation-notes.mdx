@@ -1,0 +1,43 @@
+---
+title: 'Sample: Browser Trust Boundaries with Web Crypto'
+description: 'A sample security journal note demonstrating warning callouts, tag taxonomy links, and cross-article relationships.'
+date: 2026-11-28
+category: 'Security Journal'
+tags:
+  - 'security'
+  - 'backend'
+draft: false
+featured: false
+sample: true
+references:
+  - title: 'MDN Web Docs: Web Crypto API'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API'
+---
+import Callout from '@/components/mdx/Callout.astro';
+
+<Callout type="warning" title="Sample Security Note">
+  This is a generic reference note included as a sample fixture. Client-side cryptography never replaces server-side authorization or audited transport security.
+</Callout>
+
+## Defining What the Browser Can Guarantee
+
+When encrypting payloads in the browser via `crypto.subtle`, key isolation and key distribution remain distinct problems from symmetric message encryption.
+
+### Non-Extractable Keys
+
+Generating keys with `extractable: false` prevents application JavaScript from exporting raw private key bytes, though an XSS vulnerability in the same origin can still invoke `crypto.subtle` operations directly.
+
+```typescript
+export async function generateEphemeralKeyPair(): Promise<CryptoKeyPair> {
+  return crypto.subtle.generateKey(
+    { name: 'ECDH', namedCurve: 'P-256' },
+    false,
+    ['deriveKey']
+  );
+}
+```
+
+## Pairing Transport and Storage Hygiene
+
+- Enforce strict Content Security Policy headers to reduce script-injection exposure.
+- Treat server metadata (routing headers, timestamps, account identifiers) as visible to the backend even when message bodies are encrypted on the client.

@@ -1,0 +1,110 @@
+---
+interface Props {
+  chart: string;
+  caption?: string;
+}
+
+const { chart, caption } = Astro.props;
+---
+
+<figure
+  class="my-6 rounded-xl border border-border-subtle bg-surface p-4 sm:p-5 space-y-3"
+  data-mermaid-wrapper
+>
+  <div
+    class="mermaid-render overflow-x-auto"
+    data-mermaid-chart={chart}
+    aria-live="polite"
+  >
+    <pre class="overflow-x-auto rounded-lg bg-base p-4 font-mono text-xs leading-relaxed text-ink-secondary"><code>{chart}</code></pre>
+  </div>
+  {
+    caption && (
+      <figcaption class="text-center font-mono text-xs text-ink-muted">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>
+
+<script>
+  const wrappers = document.querySelectorAll<HTMLElement>('[data-mermaid-chart]');
+
+  if (wrappers.length > 0) {
+    let mermaidModule: typeof import('mermaid') | null = null;
+    let renderCounter = 0;
+
+    const getThemeVars = () => {
+      const isLight = document.documentElement.dataset.theme === 'light';
+      return {
+        theme: (isLight ? 'default' : 'dark') as 'default' | 'dark',
+        themeVariables: isLight
+          ? {
+              background: '#ffffff',
+              primaryColor: '#eef2f8',
+              primaryTextColor: '#0f172a',
+              primaryBorderColor: '#2f4fe0',
+              lineColor: '#334155',
+              secondaryColor: '#f8fafc',
+              tertiaryColor: '#eef2f8',
+            }
+          : {
+              background: '#111a2e',
+              primaryColor: '#1a2740',
+              primaryTextColor: '#f0f4ff',
+              primaryBorderColor: '#4d6bfe',
+              lineColor: '#8ba6ff',
+              secondaryColor: '#0b1020',
+              tertiaryColor: '#1a2740',
+            },
+      };
+    };
+
+    const renderDiagrams = async () => {
+      if (!mermaidModule) {
+        mermaidModule = await import('mermaid');
+      }
+      const mermaid = mermaidModule.default;
+      const cfg = getThemeVars();
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: cfg.theme,
+        themeVariables: cfg.themeVariables,
+      });
+
+      for (const container of wrappers) {
+        const source = container.dataset.mermaidChart;
+        if (!source) continue;
+        try {
+          renderCounter += 1;
+          const { svg } = await mermaid.render(`mermaid-svg-${renderCounter}`, source);
+          container.innerHTML = svg;
+          const svgEl = container.querySelector('svg');
+          if (svgEl) {
+            svgEl.style.maxWidth = '100%';
+            svgEl.style.height = 'auto';
+            svgEl.style.marginInline = 'auto';
+          }
+        } catch {
+          // Keep accessible <pre> fallback if rendering fails
+        }
+      }
+    };
+
+    renderDiagrams();
+
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.attributeName === 'data-theme') {
+          renderDiagrams();
+          break;
+        }
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+</script>

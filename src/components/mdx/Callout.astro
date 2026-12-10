@@ -1,0 +1,41 @@
+---
+import { AlertTriangle, Info, Lightbulb } from 'lucide-astro';
+
+interface Props {
+  type?: 'note' | 'tip' | 'warning';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const defaultTitles: Record<NonNullable<Props['type']>, string> = {
+  note: 'Note',
+  tip: 'Tip',
+  warning: 'Warning',
+};
+
+const styles: Record<NonNullable<Props['type']>, string> = {
+  note: 'border-accent/40 bg-accent-tint/60 text-ink-primary',
+  tip: 'border-[var(--status-completed-border)] bg-[var(--status-completed-bg)] text-ink-primary',
+  warning: 'border-amber-500/40 bg-amber-500/10 text-ink-primary',
+};
+
+const heading = title ?? defaultTitles[type];
+---
+
+<aside
+  class:list={[
+    'my-6 rounded-xl border p-4 sm:p-5 space-y-2',
+    styles[type],
+  ]}
+>
+  <div class="flex items-center gap-2 font-heading text-sm font-semibold text-ink-primary">
+    {type === 'note' && <Info class="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />}
+    {type === 'tip' && <Lightbulb class="h-4 w-4 shrink-0 text-[var(--status-completed-text)]" aria-hidden="true" />}
+    {type === 'warning' && <AlertTriangle class="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />}
+    <span>{heading}</span>
+  </div>
+  <div class="text-sm leading-relaxed text-ink-secondary [&>p]:m-0">
+    <slot />
+  </div>
+</aside>

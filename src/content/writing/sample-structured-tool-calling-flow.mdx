@@ -1,0 +1,61 @@
+---
+title: 'Sample: Structured Tool-Calling Loops in AI Agents'
+description: 'A sample AI engineering note demonstrating lazy-loaded Mermaid diagrams, dual-theme Python snippets, and structured outputs.'
+date: 2026-11-22
+category: 'AI & Experiments'
+tags:
+  - 'ai-agents'
+  - 'api-design'
+draft: false
+featured: true
+sample: true
+references:
+  - title: 'OpenAI Structured Outputs Overview'
+    url: 'https://platform.openai.com/docs/guides/structured-outputs'
+---
+import Callout from '@/components/mdx/Callout.astro';
+import Mermaid from '@/components/mdx/Mermaid.astro';
+
+<Callout type="note" title="Sample Article">
+  This is a generic sample article included to verify lazy-loaded Mermaid diagrams and related-article linking. Replace or remove it using the steps in `docs/CONTENT_GUIDE.md`.
+</Callout>
+
+## Separating Planning from Tool Execution
+
+Tool-calling agents work best when each step validates inputs against an explicit schema before executing side effects.
+
+<Mermaid
+  caption="Sample bounded tool-calling execution loop"
+  chart={`flowchart LR
+    U["User Prompt"] --> M["Model Step"]
+    M --> V{"Valid Tool Schema?"}
+    V -- Yes --> T["Execute Tool"]
+    V -- No --> E["Return Validation Error"]
+    T --> M
+    E --> M
+    M --> F["Final Structured Answer"]`}
+/>
+
+### Bounding Iterations
+
+Always enforce a maximum step budget (`max_steps`) so malformed tool outputs or ambiguous states terminate predictably instead of looping indefinitely.
+
+```python
+from pydantic import BaseModel
+
+
+class SearchQuery(BaseModel):
+    query: str
+    limit: int = 5
+
+
+def run_bounded_step(raw_args: dict, remaining_steps: int) -> dict:
+    if remaining_steps <= 0:
+        return {"error": "step_budget_exceeded"}
+    parsed = SearchQuery.model_validate(raw_args)
+    return {"query": parsed.query, "limit": parsed.limit}
+```
+
+<Callout type="tip" title="Lazy Diagram Loading">
+  On this site, Mermaid JavaScript is bundled and executed only on pages that render a `Mermaid` component.
+</Callout>

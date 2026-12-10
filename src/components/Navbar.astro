@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from 'lucide-astro';
+import { Menu, Search, X } from 'lucide-astro';
 import { SITE } from '@/config/site';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -46,12 +46,32 @@ function isActive(href: string): boolean {
           );
         })
       }
-      <div class="ml-2 pl-2 border-l border-border-subtle">
+      <div class="ml-2 flex items-center gap-2 border-l border-border-subtle pl-2">
+        <button
+          type="button"
+          data-search-open
+          aria-label="Search site"
+          class="inline-flex h-10 items-center gap-2 rounded-md border border-border-subtle bg-surface px-3 text-xs font-medium text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
+        >
+          <Search class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span class="hidden lg:inline">Search</span>
+          <kbd class="hidden rounded border border-border-subtle bg-base px-1.5 py-0.5 font-mono text-[10px] text-ink-muted lg:inline">
+            Ctrl K
+          </kbd>
+        </button>
         <ThemeToggle />
       </div>
     </nav>
 
     <div class="flex items-center gap-2 md:hidden">
+      <button
+        type="button"
+        data-search-open
+        aria-label="Search site"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
+      >
+        <Search class="h-4 w-4" aria-hidden="true" />
+      </button>
       <ThemeToggle />
       <button
         type="button"
@@ -195,6 +215,7 @@ function isActive(href: string): boolean {
       backdrop.classList.remove('hidden');
       openBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
+      document.documentElement.dataset.navOpen = 'true';
       closeBtn.focus();
     };
 
@@ -203,6 +224,7 @@ function isActive(href: string): boolean {
       backdrop.classList.add('hidden');
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
+      delete document.documentElement.dataset.navOpen;
       openBtn.focus();
     };
 

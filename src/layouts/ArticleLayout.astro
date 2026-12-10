@@ -1,0 +1,348 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Tag from '@/components/Tag.astro';
+import ReadingProgress from '@/components/ReadingProgress.astro';
+import TableOfContents, { type TocHeading } from '@/components/TableOfContents.astro';
+import { SITE } from '@/config/site';
+import { estimateReadingTime } from '@/utils/reading-time';
+import { slugify } from '@/utils/slug';
+
+interface Props {
+  article: CollectionEntry<'writing'>;
+  headings: TocHeading[];
+  relatedArticles?: CollectionEntry<'writing'>[];
+  prevArticle?: CollectionEntry<'writing'> | null;
+  nextArticle?: CollectionEntry<'writing'> | null;
+}
+
+const {
+  article,
+  headings,
+  relatedArticles = [],
+  prevArticle = null,
+  nextArticle = null,
+} = Astro.props;
+
+const { data, id, body } = article;
+const readingTime = estimateReadingTime(body ?? '');
+const publishedLabel = data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const updatedLabel = data.updatedAt?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const siteBase = Astro.site?.toString() ?? SITE.defaultSiteUrl;
+const canonicalUrl = new URL(`/writing/${id}/`, siteBase).toString();
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  ...(data.updatedAt ? { dateModified: data.updatedAt.toISOString() } : {}),
+  author: {
+    '@type': 'Person',
+    name: data.author ?? SITE.name,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  keywords: data.tags.join(', '),
+};
+---
+
+<BaseLayout
+  title={`${data.title} — Writing — ${SITE.name}`}
+  description={data.description}
+  canonicalPath={`/writing/${id}/`}
+  ogType="article"
+>
+  <Fragment slot="head">
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(articleJsonLd)}
+    />
+  </Fragment>
+
+  <ReadingProgress />
+
+  <div class="py-12 sm:py-16">
+    <div class="layout-container">
+      <div class="mb-8" data-pagefind-ignore>
+        <a
+          href="/writing/"
+          class="inline-flex min-h-10 items-center gap-2 text-sm text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>Back to Writing</span>
+        </a>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,720px)_240px] lg:justify-between">
+        <article data-pagefind-body data-article-content class="min-w-0">
+          <header class="space-y-4 border-b border-border-subtle pb-8">
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={`/writing/category/${slugify(data.category)}/`}
+                class="inline-flex items-center rounded-full border border-accent/30 bg-accent-tint px-3 py-0.5 font-mono text-xs font-medium text-accent-soft hover:text-accent-highlight"
+              >
+                {data.category}
+              </a>
+              {data.sample && <Tag variant="accent">Sample</Tag>}
+            </div>
+
+            <h1 class="font-heading text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+              {data.title}
+            </h1>
+
+            <p class="text-lg leading-relaxed text-ink-secondary">{data.description}</p>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-muted">
+              <span>By {data.author ?? SITE.name}</span>
+              <span aria-hidden="true">·</span>
+              <time datetime={data.date.toISOString()}>Published {publishedLabel}</time>
+              {
+                updatedLabel && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={data.updatedAt?.toISOString()}>
+                      Updated {updatedLabel}
+                    </time>
+                  </>
+                )
+              }
+              <span aria-hidden="true">·</span>
+              <span>{readingTime.label}</span>
+            </div>
+
+            <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Article tags">
+              {
+                data.tags.map((tag) => (
+                  <li>
+                    <a
+                      href={`/writing/tag/${slugify(tag)}/`}
+                      class="inline-flex rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-xs text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary"
+                    >
+                      #{tag}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </header>
+
+          {
+            data.coverImage && (
+              <div class="my-8 overflow-hidden rounded-xl border border-border-subtle bg-surface">
+                <img
+                  src={data.coverImage.src}
+                  alt={data.coverImage.alt}
+                  width={800}
+                  height={450}
+                  loading="eager"
+                  decoding="async"
+                  class="aspect-video w-full object-cover"
+                />
+              </div>
+            )
+          }
+
+          <div class="my-6 lg:hidden" data-pagefind-ignore>
+            <TableOfContents headings={headings} />
+          </div>
+
+          <div class="prose-article mt-8">
+            <slot />
+          </div>
+
+          {
+            data.references && data.references.length > 0 && (
+              <section
+                aria-labelledby="references-heading"
+                class="mt-12 border-t border-border-subtle pt-8"
+              >
+                <h2
+                  id="references-heading"
+                  class="font-heading text-xl font-bold text-ink-primary"
+                >
+                  References
+                </h2>
+                <ul class="mt-4 space-y-2 text-sm text-ink-secondary">
+                  {data.references.map((ref) => (
+                    <li>
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-accent-soft underline hover:text-accent-highlight"
+                      >
+                        {ref.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <div id="copy-live-region" class="sr-only" aria-live="polite"></div>
+        </article>
+
+        <div class="hidden lg:block" data-pagefind-ignore>
+          <TableOfContents headings={headings} />
+        </div>
+      </div>
+
+      {
+        relatedArticles.length > 0 && (
+          <section
+            aria-labelledby="related-articles-heading"
+            class="mt-14 max-w-3xl border-t border-border-subtle pt-10"
+            data-pagefind-ignore
+          >
+            <h2
+              id="related-articles-heading"
+              class="font-heading text-xl font-bold text-ink-primary"
+            >
+              Related Articles
+            </h2>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              {relatedArticles.map((related) => (
+                <a
+                  href={`/writing/${related.id}/`}
+                  class="rounded-xl border border-border-subtle bg-surface p-4 transition-colors duration-150 hover:border-border-default hover:bg-elevated"
+                >
+                  <p class="font-mono text-xs text-accent-soft">{related.data.category}</p>
+                  <p class="mt-1 font-heading text-base font-semibold text-ink-primary">
+                    {related.data.title}
+                  </p>
+                  <p class="mt-1 text-sm text-ink-secondary">{related.data.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        (prevArticle || nextArticle) && (
+          <nav
+            aria-label="Article pagination"
+            class="mt-12 grid max-w-3xl gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
+            data-pagefind-ignore
+          >
+            <div>
+              {prevArticle && (
+                <a
+                  href={`/writing/${prevArticle.id}/`}
+                  class="flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-4 transition-colors duration-150 hover:border-border-default hover:bg-elevated"
+                >
+                  <span class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+                    <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+                    Previous
+                  </span>
+                  <span class="mt-2 font-heading text-sm font-semibold text-ink-primary">
+                    {prevArticle.data.title}
+                  </span>
+                </a>
+              )}
+            </div>
+            <div>
+              {nextArticle && (
+                <a
+                  href={`/writing/${nextArticle.id}/`}
+                  class="flex h-full flex-col items-end justify-between rounded-xl border border-border-subtle bg-surface p-4 text-right transition-colors duration-150 hover:border-border-default hover:bg-elevated"
+                >
+                  <span class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+                    Next
+                    <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span class="mt-2 font-heading text-sm font-semibold text-ink-primary">
+                    {nextArticle.data.title}
+                  </span>
+                </a>
+              )}
+            </div>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const liveRegion = document.getElementById('copy-live-region');
+  const codeBlocks = document.querySelectorAll<HTMLPreElement>('.prose-article pre.astro-code');
+
+  const fallbackCopy = (text: string): boolean => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  };
+
+  codeBlocks.forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code snippet');
+    wrapper.appendChild(btn);
+
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        } catch {
+          copied = fallbackCopy(code);
+        }
+      } else {
+        copied = fallbackCopy(code);
+      }
+
+      if (copied) {
+        btn.textContent = 'Copied';
+        if (liveRegion) {
+          liveRegion.textContent = 'Copied code snippet to clipboard.';
+        }
+        window.setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1800);
+      } else if (liveRegion) {
+        liveRegion.textContent = 'Copy failed. Select the code manually.';
+      }
+    });
+  });
+</script>

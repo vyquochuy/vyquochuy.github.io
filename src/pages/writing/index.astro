@@ -1,24 +1,142 @@
 ---
+import { getCollection } from 'astro:content';
+import { Rss } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import Tag from '@/components/Tag.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
 import { SITE } from '@/config/site';
+import { slugify } from '@/utils/slug';
+
+const PAGE_SIZE = 12;
+const published = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const featured = published.filter((article) => article.data.featured);
+const categories = Array.from(new Set(published.map((a) => a.data.category)));
+const tags = Array.from(new Set(published.flatMap((a) => a.data.tags))).sort();
+
+const totalPages = Math.max(1, Math.ceil(published.length / PAGE_SIZE));
+const pageArticles = published.slice(0, PAGE_SIZE);
 ---
 
 <BaseLayout
   title={`Writing — ${SITE.name}`}
-  description={`Technical notes and articles by ${SITE.name}.`}
+  description={`Technical notes, experiments, and engineering articles from ${SITE.name}.`}
   canonicalPath="/writing/"
 >
-  <section class="py-16 sm:py-20">
-    <div class="layout-container space-y-6">
-      <Tag variant="accent">Phase 1 Placeholder</Tag>
-      <SectionHeading
-        as="h1"
-        eyebrow="Knowledge Hub"
-        title="Writing"
-        description="Articles, search, and taxonomy pages will be added in Phase 3."
-      />
+  <section class="py-12 sm:py-16">
+    <div class="layout-container space-y-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          as="h1"
+          eyebrow="Knowledge Hub"
+          title="Writing"
+          description="Technical notes on backend engineering, AI systems, and application security. Articles marked Sample are placeholder examples ready to replace."
+        />
+        <a
+          href="/rss.xml"
+          class="inline-flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink-secondary transition-colors duration-150 hover:bg-elevated hover:text-ink-primary"
+        >
+          <Rss class="h-4 w-4 text-accent-soft" aria-hidden="true" />
+          <span>RSS Feed</span>
+        </a>
+      </div>
+
+      {
+        categories.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" aria-label="Filter by category">
+            <span class="font-mono text-xs text-ink-muted mr-1">Categories:</span>
+            <a
+              href="/writing/"
+              aria-current="page"
+              class="inline-flex min-h-9 items-center rounded-full border border-accent bg-accent-tint px-3 py-1 text-xs font-medium text-accent-highlight"
+            >
+              All ({published.length})
+            </a>
+            {categories.map((category) => (
+              <a
+                href={`/writing/category/${slugify(category)}/`}
+                class="inline-flex min-h-9 items-center rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary"
+              >
+                {category}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        featured.length > 0 && (
+          <section aria-labelledby="featured-writing-heading" class="space-y-6">
+            <h2
+              id="featured-writing-heading"
+              class="font-heading text-xl font-bold text-ink-primary"
+            >
+              Featured
+            </h2>
+            <div class="grid gap-6 md:grid-cols-2">
+              {featured.map((article) => <ArticleCard article={article} />)}
+            </div>
+          </section>
+        )
+      }
+
+      <section aria-labelledby="all-writing-heading" class="space-y-6 border-t border-border-subtle pt-10">
+        <h2 id="all-writing-heading" class="font-heading text-xl font-bold text-ink-primary">
+          All Articles ({published.length})
+        </h2>
+
+        {
+          pageArticles.length === 0 ? (
+            <p class="rounded-xl border border-border-subtle bg-surface p-6 text-sm text-ink-secondary">
+              No published articles yet.
+            </p>
+          ) : (
+            <div class="grid gap-6 md:grid-cols-2">
+              {pageArticles.map((article) => <ArticleCard article={article} />)}
+            </div>
+          )
+        }
+
+        {
+          totalPages > 1 && (
+            <div class="flex items-center justify-between pt-4">
+              <span class="font-mono text-xs text-ink-muted">
+                Page 1 of {totalPages}
+              </span>
+              <a
+                href="/writing/page/2/"
+                class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-4 py-2 text-sm text-ink-primary hover:bg-elevated"
+              >
+                Next Page
+              </a>
+            </div>
+          )
+        }
+      </section>
+
+      {
+        tags.length > 0 && (
+          <section aria-labelledby="topics-heading" class="space-y-4 border-t border-border-subtle pt-8">
+            <h2 id="topics-heading" class="font-heading text-lg font-bold text-ink-primary">
+              Tags
+            </h2>
+            <ul class="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <li>
+                  <a
+                    href={`/writing/tag/${slugify(tag)}/`}
+                    class="inline-flex rounded-full border border-border-subtle bg-surface px-3 py-1 font-mono text-xs text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary"
+                  >
+                    #{tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
     </div>
   </section>
 </BaseLayout>

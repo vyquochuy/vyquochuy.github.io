@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft } from 'lucide-astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { SITE } from '@/config/site';
+import { slugify } from '@/utils/slug';
+
+export async function getStaticPaths() {
+  const published = (
+    await getCollection('writing', ({ data }) => !data.draft)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  const byTag = new Map<string, { label: string; articles: typeof published }>();
+  for (const article of published) {
+    for (const tag of article.data.tags) {
+      const slug = slugify(tag);
+      const existing = byTag.get(slug);
+      if (existing) {
+        existing.articles.push(article);
+      } else {
+        byTag.set(slug, { label: tag, articles: [article] });
+      }
+    }
+  }
+
+  return Array.from(byTag.entries()).map(([tag, group]) => ({
+    params: { tag },
+    props: {
+      tagLabel: group.label,
+      articles: group.articles,
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { tagLabel, articles } = Astro.props;
+---
+
+<BaseLayout
+  title={`#${tagLabel} — Writing — ${SITE.name}`}
+  description={`Articles tagged with #${tagLabel}.`}
+  canonicalPath={`/writing/tag/${tag}/`}
+>
+  <section class="py-12 sm:py-16">
+    <div class="layout-container space-y-8">
+      <div>
+        <a
+          href="/writing/"
+          class="inline-flex min-h-10 items-center gap-2 text-sm text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>All Writing</span>
+        </a>
+      </div>
+
+      <SectionHeading
+        as="h1"
+        eyebrow="Tag"
+        title={`#${tagLabel}`}
+        description={`${articles.length} published article${articles.length === 1 ? '' : 's'} tagged with #${tagLabel}.`}
+      />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

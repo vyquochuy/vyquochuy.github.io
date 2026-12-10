@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getRelatedArticles } from '@/utils/related';
+
+export async function getStaticPaths() {
+  const published = (
+    await getCollection('writing', ({ data }) => !data.draft)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  return published.map((article, index) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      allPublished: published,
+      prevArticle: index + 1 < published.length ? published[index + 1] : null,
+      nextArticle: index - 1 >= 0 ? published[index - 1] : null,
+    },
+  }));
+}
+
+const { article, allPublished, prevArticle, nextArticle } = Astro.props;
+const { Content, headings } = await render(article);
+const relatedArticles = getRelatedArticles(article, allPublished, 3);
+---
+
+<ArticleLayout
+  article={article}
+  headings={headings}
+  relatedArticles={relatedArticles}
+  prevArticle={prevArticle}
+  nextArticle={nextArticle}
+>
+  <Content />
+</ArticleLayout>

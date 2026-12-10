@@ -1,0 +1,61 @@
+---
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: TocHeading[];
+}
+
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  filtered.length > 0 && (
+    <aside aria-label="Table of contents">
+      <details class="rounded-xl border border-border-subtle bg-surface p-4 lg:hidden">
+        <summary class="cursor-pointer font-heading text-sm font-semibold text-ink-primary">
+          On this page ({filtered.length})
+        </summary>
+        <nav aria-label="Mobile table of contents" class="mt-3">
+          <ul class="space-y-1.5 text-sm">
+            {filtered.map((heading) => (
+              <li class:list={[heading.depth === 3 && 'pl-3']}>
+                <a
+                  href={`#${heading.slug}`}
+                  class="block py-0.5 text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+
+      <nav
+        aria-label="Desktop table of contents"
+        class="hidden rounded-xl border border-border-subtle bg-surface p-5 lg:sticky lg:top-24 lg:block"
+      >
+        <p class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
+          On this page
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {filtered.map((heading) => (
+            <li class:list={[heading.depth === 3 && 'pl-3']}>
+              <a
+                href={`#${heading.slug}`}
+                class="block py-0.5 leading-snug text-ink-secondary transition-colors duration-150 hover:text-accent-soft"
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  )
+}
