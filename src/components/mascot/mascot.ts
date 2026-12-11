@@ -4,12 +4,20 @@ const IDLE_SLEEP_MS = 35_000;
 
 type MascotState = 'idle' | 'greeting' | 'happy' | 'sleeping';
 
-const POSE_SRC: Record<MascotState, string> = {
-  idle: '/mascot/whalechan-coding.webp',
+const POSE_SRC: Record<Exclude<MascotState, 'idle'>, string> = {
   greeting: '/mascot/whalechan-wave.webp',
   happy: '/mascot/whalechan-celebrate.webp',
-  sleeping: '/mascot/whalechan-coding.webp',
+  sleeping: '/mascot/whalechan-coffee.webp',
 };
+
+function getIdleSrc(): string {
+  const pathname = window.location.pathname;
+  if (pathname.startsWith('/writing')) return '/mascot/whalechan-thinking.webp';
+  if (pathname.startsWith('/about') || pathname.startsWith('/now')) {
+    return '/mascot/whalechan-coffee.webp';
+  }
+  return '/mascot/whalechan-coding.webp';
+}
 
 function safeGetLocal(key: string): string | null {
   try {
@@ -82,7 +90,7 @@ export function initMascot(): void {
   const setState = (next: MascotState, bubbleText: string | null = null) => {
     dock.dataset.state = next;
     if (imgEl) {
-      const nextSrc = POSE_SRC[next];
+      const nextSrc = next === 'idle' ? getIdleSrc() : POSE_SRC[next];
       if (imgEl.getAttribute('src') !== nextSrc) {
         imgEl.setAttribute('src', nextSrc);
       }
