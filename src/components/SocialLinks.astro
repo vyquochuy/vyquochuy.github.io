@@ -1,5 +1,5 @@
 ---
-import { Github, Linkedin, Mail } from 'lucide-astro';
+import { Github, Linkedin } from 'lucide-astro';
 import { SITE } from '@/config/site';
 
 interface Props {
@@ -23,7 +23,6 @@ const { class: className = '', showLabels = false } = Astro.props;
         >
           {item.icon === 'github' && <Github class="h-4 w-4 shrink-0" aria-hidden="true" />}
           {item.icon === 'linkedin' && <Linkedin class="h-4 w-4 shrink-0" aria-hidden="true" />}
-          {item.icon === 'mail' && <Mail class="h-4 w-4 shrink-0" aria-hidden="true" />}
           {showLabels && <span>{item.label}</span>}
         </a>
       </li>

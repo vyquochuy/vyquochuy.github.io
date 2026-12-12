@@ -24,20 +24,35 @@ demo: 'https://discord-job-hunt.vercel.app/'
 order: 4
 ---
 
-## Overview
+## Problem & Constraints
 
-Job Hunter (`discord-job-hunt`) is an active, in-progress job discovery and matching platform designed to collect IT job listings from multiple sources and evaluate how well opportunities align with candidate profiles.
+Job seekers in software engineering often track listings scattered across multiple boards with inconsistent schemas, duplicate postings, and vague role descriptions. Job Hunter (`discord-job-hunt`) is an active, in-progress platform built to aggregate IT job listings, normalize them into a consistent schema, and evaluate candidate-to-role fit using both deterministic rules and vector/AI matching workflows.
 
-It combines a job collection pipeline, candidate profile processing, deterministic matching logic, and resume tailoring workflows across a web dashboard and a Discord bot adapter.
+## Architecture & Tech Choices
 
-## Architecture
+- **Backend API & Matching Pipeline**: Python, FastAPI, Pydantic, and async SQLAlchemy (`asyncpg`) backed by PostgreSQL with `pgvector` and Alembic migrations.
+- **Caching & Coordination**: Redis for caching and background pipeline coordination.
+- **Web Frontend**: React + Vite + TypeScript dashboard (`frontendv2`) for browsing matched roles and tailoring resumes.
+- **Multi-Channel Adapter**: Includes a `discord-bot` integration alongside the web UI, orchestrated with Docker Compose.
 
-- **Backend API & Matching Pipeline**: Built with Python, FastAPI, Pydantic, and async SQLAlchemy (`asyncpg`) backed by PostgreSQL with `pgvector` and Alembic migrations.
-- **Caching & Queueing**: Uses Redis for background coordination and caching.
-- **Web Frontend**: React + Vite + TypeScript dashboard (`frontendv2`).
-- **Multi-channel Adapter**: Includes a `discord-bot` integration alongside the web UI and Docker Compose orchestration.
+{/* TODO: OWNER_INPUT — specify the exact number of integrated job sources and document the end-to-end data pipeline (fetch -> normalize JSON -> embed/rank) */}
 
-## Technology decisions
+## Key Engineering Trade-offs
 
-- **FastAPI + SQLAlchemy (async)** provides typed request validation via Pydantic and structured persistence over PostgreSQL and `pgvector`.
-- **Docker Compose** packages the frontend build and backend services for reproducible local setup.
+- **Deterministic Rules + `pgvector` Hybrid vs. Pure LLM Scoring**: Running an LLM over every raw job posting is slow and expensive. Combining structured Pydantic normalization and `pgvector` similarity filtering before invoking AI workflows keeps latency and token costs bounded.
+- **PostgreSQL + `pgvector` vs. Dedicated Vector DB**: Keeping relational job metadata and embeddings in a single PostgreSQL instance simplifies transactional consistency and Docker deployment, avoiding the operational overhead of syncing a separate vector store.
+
+{/* TODO: OWNER_INPUT — document the guardrails and fallbacks for scraper downtime, rate limits, or malformed LLM JSON outputs */}
+
+## Measurable Results & Verification
+
+- Active in-progress platform with a live web dashboard demo (`discord-job-hunt.vercel.app`) and multi-channel Discord bot adapter.
+- Verified relational schema migrations (Alembic), `pgvector` indexing, and FastAPI endpoints in Dockerized environments.
+
+{/* TODO: OWNER_INPUT — add AI matching evaluation precision/recall metrics on a labeled test set once benchmarked */}
+
+## Reflection & What I'd Improve Next
+
+- **Offline Evaluation Harness**: Build a golden dataset of candidate profiles and labeled job listings to measure matching precision/recall across prompt and embedding updates.
+- **Resilient Ingestion Observability**: Add per-source health metrics, dead-letter queues, and schema-drift alerts when upstream job boards change structure.
+- **Structured Output Validation**: Enforce strict schema validation with automatic retry/fallback paths on all LLM-assisted resume tailoring steps.

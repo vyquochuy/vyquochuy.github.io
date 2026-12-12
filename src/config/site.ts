@@ -16,6 +16,55 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface ServiceOffering {
+  title: string;
+  summary: string;
+  deliverables: string[];
+}
+
+export interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+  organization?: string;
+}
+
+export const SERVICES: ServiceOffering[] = [
+  {
+    title: 'Backend APIs & Data Systems',
+    summary:
+      'Production-ready Python (FastAPI) and TypeScript APIs backed by PostgreSQL, Redis, and clean relational schemas built for scale.',
+    deliverables: [
+      'Typed REST APIs & async data pipelines',
+      'PostgreSQL indexing, caching & query optimization',
+      'Dockerized services & reproducible deployments',
+    ],
+  },
+  {
+    title: 'Applied AI & Agent Workflows',
+    summary:
+      'Structured LLM applications, RAG pipelines with pgvector, and evaluated tool-calling workflows with deterministic fallbacks.',
+    deliverables: [
+      'Structured outputs & schema-validated tool calling',
+      'Hybrid vector + relational search (pgvector)',
+      'Evaluation harnesses & guardrail fallbacks',
+    ],
+  },
+  {
+    title: 'Application Security & Edge Architecture',
+    summary:
+      'Security-first client/server design, zero-knowledge encryption flows, and low-latency serverless systems on Cloudflare Workers.',
+    deliverables: [
+      'Threat modeling & trust-boundary reviews',
+      'Client-side encryption & blind-sync architectures',
+      'Cloudflare Workers, D1, KV & Durable Objects',
+    ],
+  },
+];
+
+// TODO: OWNER_INPUT — add real, verified testimonials from collaborators, mentors, or clients.
+export const TESTIMONIALS: Testimonial[] = [];
+
 export const SITE = {
   name: 'Vy Quoc Huy',
   availabilityBadge:
@@ -23,7 +72,10 @@ export const SITE = {
   headline: 'Backend & AI Systems Engineer · Security-First Architecture',
   bio: 'I design reliable Python/TypeScript backend systems, evaluated AI agent workflows, and zero-knowledge security applications — from 1M+ record data APIs to edge-encrypted platforms.',
   location: 'Ho Chi Minh City, Vietnam (UTC+7)',
-  email: 'vyquochuy3005@gmail.com',
+  // TODO: OWNER_INPUT — set contactFormEndpoint (e.g., Formspree / Cloudflare Worker endpoint) to enable live form submissions.
+  contactFormEndpoint: undefined as string | undefined,
+  // TODO: OWNER_INPUT — set calendlyUrl (e.g., 'https://calendly.com/...') to display the "Book a 20-min Intro Call" CTA.
+  calendlyUrl: undefined as string | undefined,
   defaultSiteUrl: 'https://vyquochuy-portfolio.pages.dev',
   defaultDescription:
     'Portfolio and engineering case studies of Vy Quoc Huy — Backend & AI Systems Engineer building reliable Python/TypeScript backends, evaluated AI agent workflows, and zero-knowledge security applications.',
@@ -147,12 +199,6 @@ export const SITE = {
       href: 'https://www.linkedin.com/in/vyquochuy/',
       icon: 'linkedin',
       external: true,
-    },
-    {
-      label: 'Email',
-      href: 'mailto:vyquochuy3005@gmail.com',
-      icon: 'mail',
-      external: false,
     },
   ] satisfies SocialLink[],
 } as const;

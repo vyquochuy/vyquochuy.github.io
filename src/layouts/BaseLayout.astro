@@ -5,7 +5,6 @@ import manropeLatin700 from '@fontsource/manrope/files/manrope-latin-700-normal.
 import Navbar from '@/components/Navbar.astro';
 import Footer from '@/components/Footer.astro';
 import SearchDialog from '@/components/SearchDialog.astro';
-import Mascot from '@/components/mascot/Mascot.astro';
 import { SITE } from '@/config/site';
 
 interface Props {
@@ -111,6 +110,5 @@ const ogImageUrl = new URL('/og-default.png', siteBase).toString();
 
     <Footer />
     <SearchDialog />
-    <Mascot />
   </body>
 </html>

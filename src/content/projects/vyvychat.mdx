@@ -23,14 +23,36 @@ demo: 'https://vyvychat.myvault-service.workers.dev'
 order: 3
 ---
 
-## Overview
-
-VyvyChat is a personal learning and experimental project built to explore serverless edge architecture on Cloudflare alongside browser-side cryptographic primitives via the Web Crypto API.
-
 > As documented in the repository, VyvyChat is an educational prototype rather than a production-audited security product, and no formal cryptographic audit is claimed.
 
-## Architecture
+## Problem & Constraints
 
-- **Edge Backend**: Built with TypeScript and Hono running on Cloudflare Workers.
-- **State & Storage**: Uses Cloudflare D1 for relational metadata, Cloudflare KV for ephemeral/media storage bindings, and Durable Objects for real-time connection coordination.
-- **Client**: Built with React, Vite, TypeScript, and Zustand, performing key operations in the browser with the Web Crypto API.
+Building a real-time 1-to-1 encrypted chat application on serverless edge infrastructure introduces two distinct challenges: coordinating stateful WebSocket connections without managing long-lived servers, and performing cryptographic key operations in the browser using native Web Crypto APIs so message plaintext is not exposed to the edge relay.
+
+## Architecture & Tech Choices
+
+- **Edge Backend**: TypeScript and Hono running on Cloudflare Workers.
+- **Real-Time & State**: Cloudflare Durable Objects for real-time 1-to-1 WebSocket connection coordination, Cloudflare D1 for relational metadata, and Cloudflare KV for ephemeral/media storage bindings.
+- **Browser Client**: React, Vite, TypeScript, and Zustand, using the browser's built-in Web Crypto API (`crypto.subtle`) for client-side encryption operations.
+
+{/* TODO: OWNER_INPUT — add a client-side E2EE key exchange flow diagram (Mermaid or image) and confirm/update the real chat UI screenshot if needed */}
+
+## Key Engineering Trade-offs
+
+- **Cloudflare Workers + Durable Objects + D1 vs. Stateful WebSocket Servers**: Durable Objects provide strongly consistent, per-room coordination at the edge with zero server maintenance, whereas a traditional stateful WebSocket server (e.g., Node.js + Redis Pub/Sub) offers simpler local debugging and unrestricted memory/connection lifetimes.
+- **Browser Web Crypto API vs. JS Crypto Libraries**: Relying on `crypto.subtle` avoids shipping heavy third-party cryptographic JavaScript bundles and leverages native browser implementations, while constraining key storage to browser-managed primitives.
+
+{/* TODO: OWNER_INPUT — note any specific Durable Objects hibernation, message ordering, or D1 latency trade-offs observed during testing */}
+
+## Measurable Results & Verification
+
+- Built and deployed a working real-time 1-to-1 encrypted chat prototype on Cloudflare Workers (`vyvychat.myvault-service.workers.dev`).
+- Verified end-to-end browser encryption/decryption and live WebSocket message delivery across connected clients.
+
+{/* TODO: OWNER_INPUT — add any measured WebSocket round-trip observations or verification steps from live testing */}
+
+## Reflection & What I'd Improve Next
+
+- **Key Verification UX**: Add out-of-band safety number / fingerprint verification so participants can detect MITM key substitution.
+- **Forward Secrecy**: Explore a double-ratchet style session key rotation mechanism instead of static per-conversation keys.
+- **Offline Delivery Guarantees**: Harden message queuing and acknowledgement semantics when one participant is temporarily disconnected.

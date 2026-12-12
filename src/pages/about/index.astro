@@ -14,7 +14,6 @@ const personJsonLd = {
   jobTitle: SITE.headline,
   description: SITE.bio,
   url: siteBase,
-  email: `mailto:${SITE.email}`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Thu Duc City, Ho Chi Minh City',
@@ -179,14 +178,15 @@ const personJsonLd = {
 
         <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <h2 class="font-heading text-lg font-bold text-ink-primary">Contact</h2>
-          <p class="text-sm text-ink-secondary">
-            Email:{' '}
+          <p class="text-sm leading-relaxed text-ink-secondary">
+            Use the{' '}
             <a
-              href={`mailto:${SITE.email}`}
-              class="font-mono text-accent-soft hover:text-accent-highlight"
+              href="/#contact"
+              class="font-medium text-accent-soft hover:text-accent-highlight"
             >
-              {SITE.email}
-            </a>
+              contact form on the homepage
+            </a>{' '}
+            or connect directly on GitHub and LinkedIn.
           </p>
           <SocialLinks showLabels={true} />
         </div>

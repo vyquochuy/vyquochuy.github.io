@@ -6,7 +6,9 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import Tag from '@/components/Tag.astro';
-import { SITE } from '@/config/site';
+import Testimonials from '@/components/Testimonials.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import { SERVICES, SITE } from '@/config/site';
 import { NOW_DATA } from '@/data/now';
 
 const allProjects = (await getCollection('projects')).sort(
@@ -224,9 +226,38 @@ const latestArticles = (
     </div>
   </section>
 
+  <section id="services" aria-labelledby="services-heading" class="border-b border-border-subtle py-14 sm:py-18">
+    <div class="layout-container space-y-8">
+      <SectionHeading
+        eyebrow="Work With Me"
+        title="Services & Capabilities"
+        description="Available for full-time Backend/AI engineering roles and select freelance architecture engagements."
+      />
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          SERVICES.map((service) => (
+            <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+              <div class="space-y-2.5">
+                <h3 class="font-heading text-lg font-semibold text-ink-primary">
+                  {service.title}
+                </h3>
+                <p class="text-sm leading-relaxed text-ink-secondary">{service.summary}</p>
+              </div>
+              <ul class="list-disc space-y-1.5 border-t border-border-subtle pt-4 pl-5 text-xs text-ink-secondary">
+                {service.deliverables.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
   <section aria-labelledby="about-contact-heading" class="py-14 sm:py-18">
-    <div class="layout-container grid gap-8 md:grid-cols-2">
-      <div id="contact" class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+    <div class="layout-container grid gap-8 lg:grid-cols-[minmax(0,360px)_1fr]">
+      <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
         <div class="space-y-4">
           <SectionHeading eyebrow="Background" title="About Me" />
           <p class="text-sm leading-relaxed text-ink-secondary">
@@ -244,22 +275,13 @@ const latestArticles = (
         </div>
       </div>
 
-      <div id="contact" class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
-        <div class="space-y-4">
-          <SectionHeading eyebrow="Reach Out" title="Contact" />
-          <p class="text-sm leading-relaxed text-ink-secondary">
-            Open to connecting about backend engineering, AI engineering, application security, and software engineering projects.
-          </p>
-          <div class="flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${SITE.email}`}
-              class="inline-flex min-h-10 items-center font-mono text-sm text-accent-soft hover:text-accent-highlight"
-            >
-              {SITE.email}
-            </a>
-          </div>
-        </div>
-        <SocialLinks showLabels={true} />
+      <div id="contact" class="rounded-xl border border-border-subtle bg-surface p-6 space-y-5">
+        <SectionHeading
+          eyebrow="Reach Out"
+          title="Contact / Work With Me"
+          description="Send a message about full-time backend/AI roles, freelance architecture work, or technical collaboration."
+        />
+        <ContactForm />
       </div>
     </div>
   </section>

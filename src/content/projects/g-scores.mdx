@@ -24,17 +24,36 @@ demo: 'https://g-scores-amber.vercel.app/'
 order: 2
 ---
 
-## Overview
+## Problem & Constraints
 
-G-Scores is a completed web application for looking up and exploring Vietnam's 2024 high school graduation examination dataset, covering approximately 1,061,605 candidate records.
+Vietnam's 2024 high school graduation examination dataset contains approximately 1,061,605 candidate records across multiple subjects. Users need fast individual score lookup by 8-digit registration number (`Số báo danh`), subject-level score distribution statistics, and a deterministic Group A (Mathematics, Physics, Chemistry) Top 10 ranking — without slow full-table scans on every request.
 
-## Implementation
+- **Dataset Scale**: ~1,061,605 rows with sparse subject columns (not every candidate takes every subject).
+- **Deterministic Ranking**: Group A Top 10 ranking requires consistent tie-breaking (ascending registration number) and accurate handling of missing subject scores.
 
-- **Registration Lookup**: Query individual exam results using an 8-digit registration number (`Số báo danh`), displaying per-subject scores and Group A total where subject data is present.
-- **Score Distribution Analysis**: Aggregates candidate counts and percentages across four score ranges for individual subjects or the full dataset.
-- **Group A Top 10 Ranking**: Ranks the top 10 candidates by combined Mathematics, Physics, and Chemistry scores, using ascending registration number as a deterministic tie-breaker.
+## Architecture & Tech Choices
 
-## Technology decisions
+- **Backend API**: Python, FastAPI, and async SQLAlchemy serving typed lookup, aggregation, and ranking endpoints.
+- **Storage & Caching**: PostgreSQL for relational storage and indexed queries, paired with Redis to cache repeated aggregation and ranking responses.
+- **Frontend**: React, Vite, TypeScript, and Tailwind CSS rendering the score lookup form, distribution charts, and Top 10 leaderboard.
+- **Containerization**: Docker setup for reproducible local database, cache, and API startup.
 
-- **FastAPI + async SQLAlchemy** serves structured lookup and aggregation endpoints backed by PostgreSQL and Redis.
-- **React + Vite + TypeScript + Tailwind CSS** powers the interactive score lookup and statistical views.
+{/* TODO: OWNER_INPUT — describe the bulk ingestion pipeline (e.g., CSV parsing, batching/COPY strategy, schema design) and add any additional live dashboard screenshots */}
+
+## Key Engineering Trade-offs
+
+- **Indexed Relational Queries + Redis Cache vs. Precomputed Static JSON**: Storing the dataset in PostgreSQL enables flexible ad-hoc filtering and exact SQL aggregations, while Redis caches expensive distribution queries so repeat traffic avoids hitting the database.
+- **Async SQLAlchemy vs. Raw SQL**: Using async SQLAlchemy keeps query composition type-safe and maintainable alongside FastAPI's async runtime, with careful indexing to keep single-record lookups fast.
+
+## Measurable Results & Verification
+
+- Successfully ingested and served the complete ~1,061,605-record 2024 examination dataset with registration lookup, 4-bucket score distribution analysis, and Group A Top 10 ranking.
+- Deployed live frontend and API accessible via the demo link.
+
+{/* TODO: OWNER_INPUT — add measured query latency benchmarks (p95 before/after PostgreSQL indexing and Redis caching on ~1,061,605 records) and bulk ingestion runtime */}
+
+## Reflection & What I'd Improve Next
+
+- **Materialized Views**: Precompute subject distribution buckets in PostgreSQL materialized views so cold-cache requests remain sub-10ms even after Redis restarts.
+- **Automated Benchmark Suite**: Add a repeatable load-testing script (e.g., k6 or Locust) to track p50/p95/p99 latency regressions across schema or query changes.
+- **Expanded Group Rankings**: Extend the ranking engine to support additional exam subject combinations beyond Group A.
