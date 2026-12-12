@@ -8,7 +8,7 @@ import { SITE } from '@/config/site';
 export async function getStaticPaths() {
   const PAGE_SIZE = 12;
   const published = (
-    await getCollection('writing', ({ data }) => !data.draft)
+    await getCollection('writing', ({ data }) => !data.draft && !data.sample)
   ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const totalPages = Math.ceil(published.length / PAGE_SIZE);

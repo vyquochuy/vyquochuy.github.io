@@ -8,9 +8,9 @@ import { SITE } from '@/config/site';
 import { slugify } from '@/utils/slug';
 
 const PAGE_SIZE = 12;
-const published = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-);
+const published = (
+  await getCollection('writing', ({ data }) => !data.draft && !data.sample)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const featured = published.filter((article) => article.data.featured);
 const categories = Array.from(new Set(published.map((a) => a.data.category)));
@@ -32,7 +32,7 @@ const pageArticles = published.slice(0, PAGE_SIZE);
           as="h1"
           eyebrow="Knowledge Hub"
           title="Writing"
-          description="Technical notes on backend engineering, AI systems, and application security. Articles marked Sample are placeholder examples ready to replace."
+          description="Technical notes on backend architecture, evaluated AI agent workflows, and application security."
         />
         <a
           href="/rss.xml"
@@ -89,9 +89,14 @@ const pageArticles = published.slice(0, PAGE_SIZE);
 
         {
           pageArticles.length === 0 ? (
-            <p class="rounded-xl border border-border-subtle bg-surface p-6 text-sm text-ink-secondary">
-              No published articles yet.
-            </p>
+            <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-2">
+              <p class="font-heading text-base font-semibold text-ink-primary">
+                Writing in progress
+              </p>
+              <p class="text-sm leading-relaxed text-ink-secondary">
+                Deep-dive engineering notes on backend systems, AI agent workflows, and zero-knowledge security are being prepared. Subscribe to the RSS feed or explore the project case studies in the meantime.
+              </p>
+            </div>
           ) : (
             <div class="grid gap-6 md:grid-cols-2">
               {pageArticles.map((article) => <ArticleCard article={article} />)}

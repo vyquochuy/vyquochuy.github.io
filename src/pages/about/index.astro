@@ -85,7 +85,7 @@ const personJsonLd = {
         </h2>
         <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-3">
           <p class="font-heading text-lg font-semibold text-ink-primary">
-            {SITE.education.institution}
+            {SITE.education.summary}
           </p>
           <dl class="grid gap-3 text-sm sm:grid-cols-2">
             <div>
@@ -97,8 +97,8 @@ const personJsonLd = {
               <dd class="mt-0.5 text-ink-secondary">{SITE.education.specialization}</dd>
             </div>
             <div>
-              <dt class="font-mono text-xs text-ink-muted uppercase">Graduation Eligibility</dt>
-              <dd class="mt-0.5 text-ink-secondary">{SITE.education.graduationEligibility}</dd>
+              <dt class="font-mono text-xs text-ink-muted uppercase">Graduation Year</dt>
+              <dd class="mt-0.5 text-ink-secondary">{SITE.education.graduationYear}</dd>
             </div>
             <div>
               <dt class="font-mono text-xs text-ink-muted uppercase">Academic Record</dt>
@@ -160,9 +160,9 @@ const personJsonLd = {
             Curriculum Vitae
           </h2>
           {
-            SITE.cv.available ? (
+            SITE.cvUrl ? (
               <a
-                href={SITE.cv.reservedPath}
+                href={SITE.cvUrl}
                 download
                 class="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent-interactive px-4 py-2 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
               >

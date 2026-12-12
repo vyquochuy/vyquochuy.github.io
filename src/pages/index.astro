@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight } from 'lucide-astro';
+import { ArrowRight, FileDown } from 'lucide-astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
@@ -15,7 +15,7 @@ const allProjects = (await getCollection('projects')).sort(
 const featuredProjects = allProjects.filter((p) => p.data.featured);
 
 const latestArticles = (
-  await getCollection('writing', ({ data }) => !data.draft)
+  await getCollection('writing', ({ data }) => !data.draft && !data.sample)
 )
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
@@ -28,8 +28,9 @@ const latestArticles = (
 >
   <section class="border-b border-border-subtle py-16 sm:py-24">
     <div class="layout-container max-w-4xl space-y-6">
-      <p class="font-mono text-xs font-medium tracking-wider text-accent-soft uppercase">
-        {SITE.location}
+      <p class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-accent-soft">
+        <span class="h-2 w-2 rounded-full bg-accent-primary" aria-hidden="true"></span>
+        <span>{SITE.availabilityBadge}</span>
       </p>
       <div class="space-y-3">
         <h1 class="font-heading text-4xl font-bold tracking-tight text-ink-primary sm:text-5xl">
@@ -45,17 +46,40 @@ const latestArticles = (
 
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
-          href="/projects/"
+          href="#featured-projects"
           class="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent-interactive px-5 py-2.5 text-sm font-medium text-ink-on-accent transition-colors duration-150 hover:bg-accent-interactive-hover"
         >
-          <span>View Projects</span>
+          <span>Explore Case Studies</span>
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
+        {
+          SITE.cvUrl ? (
+            <a
+              href={SITE.cvUrl}
+              download
+              class="inline-flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+            >
+              <FileDown class="h-4 w-4" aria-hidden="true" />
+              <span>Download CV (PDF)</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="CV PDF coming soon"
+              class="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink-muted opacity-80"
+            >
+              <FileDown class="h-4 w-4" aria-hidden="true" />
+              <span>Download CV (PDF)</span>
+            </button>
+          )
+        }
         <a
-          href="/writing/"
-          class="inline-flex min-h-10 items-center rounded-md border border-border-default bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+          href="#contact"
+          class="inline-flex min-h-10 items-center rounded-md px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-surface hover:text-ink-primary"
         >
-          Read Writing
+          Contact / Work With Me
         </a>
       </div>
 
@@ -87,7 +111,7 @@ const latestArticles = (
     </div>
   </section>
 
-  <section aria-labelledby="featured-projects-heading" class="border-b border-border-subtle py-14 sm:py-18">
+  <section id="featured-projects" aria-labelledby="featured-projects-heading" class="border-b border-border-subtle py-14 sm:py-18">
     <div class="layout-container space-y-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
@@ -111,7 +135,12 @@ const latestArticles = (
   </section>
 
   <section aria-labelledby="now-preview-heading" class="border-b border-border-subtle py-14 sm:py-18">
-    <div class="layout-container grid gap-8 lg:grid-cols-2">
+    <div
+      class:list={[
+        'layout-container grid gap-8',
+        latestArticles.length > 0 ? 'lg:grid-cols-2' : 'max-w-3xl',
+      ]}
+    >
       <div class="space-y-6">
         <SectionHeading
           eyebrow="Current Focus"
@@ -147,24 +176,15 @@ const latestArticles = (
         </div>
       </div>
 
-      <div class="space-y-6">
-        <SectionHeading
-          eyebrow="Knowledge Hub"
-          title="Latest Writing"
-          description="Engineering notes, experiments, and lessons learned."
-        />
-        <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
-          {
-            latestArticles.length === 0 ? (
-              <>
-                <div class="flex items-center gap-2">
-                  <Tag>No Published Articles Yet</Tag>
-                </div>
-                <p class="text-sm leading-relaxed text-ink-secondary">
-                  Technical notes and articles are not published yet. Check back on the Writing page as articles are added.
-                </p>
-              </>
-            ) : (
+      {
+        latestArticles.length > 0 && (
+          <div class="space-y-6">
+            <SectionHeading
+              eyebrow="Knowledge Hub"
+              title="Latest Writing"
+              description="Engineering notes, experiments, and lessons learned."
+            />
+            <div class="rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
               <ul class="divide-y divide-border-subtle">
                 {latestArticles.map((article) => (
                   <li class="py-3 first:pt-0 last:pb-0">
@@ -190,27 +210,27 @@ const latestArticles = (
                   </li>
                 ))}
               </ul>
-            )
-          }
-          <a
-            href="/writing/"
-            class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
-          >
-            <span>Visit Writing</span>
-            <ArrowRight class="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+              <a
+                href="/writing/"
+                class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors duration-150 hover:text-accent-highlight"
+              >
+                <span>Visit Writing</span>
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )
+      }
     </div>
   </section>
 
   <section aria-labelledby="about-contact-heading" class="py-14 sm:py-18">
     <div class="layout-container grid gap-8 md:grid-cols-2">
-      <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+      <div id="contact" class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
         <div class="space-y-4">
           <SectionHeading eyebrow="Background" title="About Me" />
           <p class="text-sm leading-relaxed text-ink-secondary">
-            Computer Science (Information Security specialization) at {SITE.education.institution} (graduation eligibility {SITE.education.graduationEligibility}).
+            {SITE.education.summary}.
           </p>
         </div>
         <div>
@@ -224,7 +244,7 @@ const latestArticles = (
         </div>
       </div>
 
-      <div class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
+      <div id="contact" class="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 space-y-4">
         <div class="space-y-4">
           <SectionHeading eyebrow="Reach Out" title="Contact" />
           <p class="text-sm leading-relaxed text-ink-secondary">

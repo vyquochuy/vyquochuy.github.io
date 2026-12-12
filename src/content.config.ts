@@ -29,6 +29,7 @@ const projects = defineCollection({
     thumbnailAlt: z.string().min(1).optional(),
     github: z.string().url().optional(),
     demo: z.string().url().optional(),
+    videoDemoUrl: z.string().url().optional(),
     caseStudy: z.union([z.boolean(), z.string().url()]).optional(),
     relatedArticles: z.array(z.string().min(1)).optional(),
     sample: z.boolean().optional(),

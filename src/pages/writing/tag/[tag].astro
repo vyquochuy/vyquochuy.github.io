@@ -9,7 +9,7 @@ import { slugify } from '@/utils/slug';
 
 export async function getStaticPaths() {
   const published = (
-    await getCollection('writing', ({ data }) => !data.draft)
+    await getCollection('writing', ({ data }) => !data.draft && !data.sample)
   ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const byTag = new Map<string, { label: string; articles: typeof published }>();

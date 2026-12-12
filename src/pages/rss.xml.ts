@@ -5,7 +5,7 @@ import { SITE } from '@/config/site';
 
 export async function GET(context: APIContext) {
   const published = (
-    await getCollection('writing', ({ data }) => !data.draft)
+    await getCollection('writing', ({ data }) => !data.draft && !data.sample)
   ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return rss({

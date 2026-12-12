@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-astro';
+import { ArrowLeft, ArrowUpRight, Github, Play } from 'lucide-astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Tag from '@/components/Tag.astro';
@@ -157,6 +157,19 @@ const statusVariant =
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )
+                }
+                {
+                  data.videoDemoUrl && (
+                    <a
+                      href={data.videoDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-border-default bg-base px-4 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
+                    >
+                      <Play class="h-4 w-4" aria-hidden="true" />
+                      <span>Demo Video</span>
                     </a>
                   )
                 }

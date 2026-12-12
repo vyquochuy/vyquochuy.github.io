@@ -1,7 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
 import { Menu, Search, X } from 'lucide-astro';
 import { SITE } from '@/config/site';
 import ThemeToggle from './ThemeToggle.astro';
+
+const publishedWriting = await getCollection(
+  'writing',
+  ({ data }) => !data.draft && !data.sample
+);
+const visibleNavLinks = SITE.navLinks.filter(
+  (link) => link.href !== '/writing/' || publishedWriting.length > 0
+);
 
 const currentPath = Astro.url.pathname.endsWith('/')
   ? Astro.url.pathname
@@ -28,7 +37,7 @@ function isActive(href: string): boolean {
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
       {
-        SITE.navLinks.map((link) => {
+        visibleNavLinks.map((link) => {
           const active = isActive(link.href);
           return (
             <a

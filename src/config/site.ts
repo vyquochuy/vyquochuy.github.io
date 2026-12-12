@@ -18,17 +18,21 @@ export interface SkillGroup {
 
 export const SITE = {
   name: 'Vy Quoc Huy',
-  headline: 'Software Engineer | AI Engineering Enthusiast',
-  bio: "I'm a Computer Science graduate with an interest in backend engineering, AI engineering, and application security. I enjoy learning how systems work, connecting concepts across different technical domains, and building practical projects to apply what I learn. I'm currently expanding my knowledge of backend systems, AI agents, and software engineering.",
-  location: 'Thu Duc City, Ho Chi Minh City, Vietnam',
+  availabilityBadge:
+    'Ho Chi Minh City (UTC+7) · Open to Full-time Backend/AI Roles & Select Freelance Projects',
+  headline: 'Backend & AI Systems Engineer · Security-First Architecture',
+  bio: 'I design reliable Python/TypeScript backend systems, evaluated AI agent workflows, and zero-knowledge security applications — from 1M+ record data APIs to edge-encrypted platforms.',
+  location: 'Ho Chi Minh City, Vietnam (UTC+7)',
   email: 'vyquochuy3005@gmail.com',
   defaultSiteUrl: 'https://vyquochuy-portfolio.pages.dev',
   defaultDescription:
-    'Personal engineering portfolio and technical knowledge hub of Vy Quoc Huy — backend engineering, AI engineering, and application security.',
+    'Portfolio and engineering case studies of Vy Quoc Huy — Backend & AI Systems Engineer building reliable Python/TypeScript backends, evaluated AI agent workflows, and zero-knowledge security applications.',
+  // TODO: OWNER_INPUT — set cvUrl to '/cv.pdf' (and cv.available to true) once public/cv.pdf is uploaded.
+  cvUrl: undefined as string | undefined,
   cv: {
     available: false,
-    reservedPath: '/assets/cv.pdf',
-    statusNote: 'CV PDF is not uploaded yet (reserved at /assets/cv.pdf).',
+    reservedPath: '/cv.pdf',
+    statusNote: 'CV PDF is not uploaded yet (TODO: OWNER_INPUT — upload to public/cv.pdf).',
   },
   portrait: {
     src: '/placeholders/portrait-placeholder.svg',
@@ -36,10 +40,13 @@ export const SITE = {
     isPlaceholder: true,
   },
   education: {
-    institution: 'University of Science, Vietnam National University Ho Chi Minh City (HCMUS)',
+    summary:
+      'B.Sc. in Computer Science (Information Security), VNU-HCM University of Science (HCMUS), 2026',
+    institution: 'VNU-HCM University of Science (HCMUS)',
+    degree: 'B.Sc. in Computer Science',
     major: 'Computer Science',
     specialization: 'Information Security (Cyber Security)',
-    graduationEligibility: 'September 2026',
+    graduationYear: '2026',
     classification: 'Good (Khá)',
     gpa: '7.38 / 10',
   },

@@ -13,7 +13,10 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const publishedWriting = await getCollection('writing', ({ data }) => !data.draft);
+const publishedWriting = await getCollection(
+  'writing',
+  ({ data }) => !data.draft && !data.sample
+);
 const explicitIds = new Set(project.data.relatedArticles ?? []);
 const relatedArticles = publishedWriting
   .filter(
