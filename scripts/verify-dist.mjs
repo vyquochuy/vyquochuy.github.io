@@ -45,7 +45,7 @@ for (const htmlFile of htmlFiles) {
       continue;
     }
 
-    if (target === '/rss.xml' || target === '/favicon.svg' || target === '/og-default.png' || target === '/robots.txt' || target === '/sitemap-index.xml') {
+    if (target === '/rss.xml' || target === '/favicon.svg' || target === '/og-image.png' || target === '/og-default.png' || target === '/robots.txt' || target === '/sitemap-index.xml') {
       const assetPath = path.join(distDir, target.slice(1));
       if (!fs.existsSync(assetPath)) {
         errors.push(`[${relFile}] Missing static file: ${target}`);
@@ -91,7 +91,7 @@ for (const file of allFiles) {
 }
 
 // 3. Verify RSS, sitemap, robots, and headers exist
-for (const required of ['rss.xml', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', '_headers', 'og-default.png', 'pagefind/pagefind.js']) {
+for (const required of ['rss.xml', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', '_headers', 'og-image.png', 'pagefind/pagefind.js']) {
   if (!fs.existsSync(path.join(distDir, required))) {
     errors.push(`Missing required output artifact: dist/${required}`);
   }

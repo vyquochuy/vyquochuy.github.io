@@ -26,7 +26,7 @@ const {
 const siteBase = Astro.site?.toString() ?? SITE.defaultSiteUrl;
 const resolvedPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(resolvedPath, siteBase).toString();
-const ogImageUrl = new URL('/og-default.png', siteBase).toString();
+const ogImageUrl = new URL('/og-image.png', siteBase).toString();
 ---
 
 <!doctype html>

@@ -33,7 +33,7 @@ import { Search, X } from 'lucide-astro';
       type="button"
       id="search-dialog-close"
       aria-label="Close search dialog"
-      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-base text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary cursor-pointer"
+      class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-base text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary cursor-pointer"
     >
       <X class="h-4 w-4" aria-hidden="true" />
     </button>
@@ -185,11 +185,23 @@ import { Search, X } from 'lucide-astro';
       }
     };
 
-    const openDialog = async () => {
+    const setBackgroundInert = (inert: boolean) => {
+      document.querySelectorAll<HTMLElement>('header, main, footer').forEach((el) => {
+        if (inert) {
+          el.setAttribute('inert', '');
+        } else {
+          el.removeAttribute('inert');
+        }
+      });
+    };
+
+    const openDialog = async (trigger?: HTMLElement | null) => {
       lastFocused =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        trigger ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       dialog.hidden = false;
       backdrop.classList.remove('hidden');
+      setBackgroundInert(true);
       document.body.style.overflow = 'hidden';
       document.documentElement.dataset.searchOpen = 'true';
       input.focus();
@@ -199,16 +211,17 @@ import { Search, X } from 'lucide-astro';
     const closeDialog = () => {
       dialog.hidden = true;
       backdrop.classList.add('hidden');
+      setBackgroundInert(false);
       document.body.style.overflow = '';
       delete document.documentElement.dataset.searchOpen;
-      if (lastFocused) {
+      if (lastFocused && document.contains(lastFocused)) {
         lastFocused.focus();
       }
     };
 
     document.querySelectorAll<HTMLElement>('[data-search-open]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openDialog();
+        openDialog(btn);
       });
     });
 
@@ -219,7 +232,7 @@ import { Search, X } from 'lucide-astro';
       window.clearTimeout(debounceTimer);
       debounceTimer = window.setTimeout(() => {
         runSearch(input.value);
-      }, 140);
+      }, 220);
     });
 
     document.addEventListener('keydown', (event) => {
@@ -246,10 +259,16 @@ import { Search, X } from 'lucide-astro';
         if (focusable.length === 0) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const active = document.activeElement;
+        if (!dialog.contains(active)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+          return;
+        }
+        if (event.shiftKey && active === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && active === last) {
           event.preventDefault();
           first.focus();
         }

@@ -77,7 +77,7 @@ function isActive(href: string): boolean {
         type="button"
         data-search-open
         aria-label="Search site"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
       >
         <Search class="h-4 w-4" aria-hidden="true" />
       </button>
@@ -88,7 +88,7 @@ function isActive(href: string): boolean {
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-secondary transition-colors duration-150 hover:border-border-default hover:bg-elevated hover:text-ink-primary cursor-pointer"
       >
         <Menu class="h-5 w-5" aria-hidden="true" />
       </button>
@@ -117,7 +117,7 @@ function isActive(href: string): boolean {
       type="button"
       id="mobile-nav-close"
       aria-label="Close navigation menu"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-base text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary cursor-pointer"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-subtle bg-base text-ink-secondary transition-colors duration-150 hover:border-border-default hover:text-ink-primary cursor-pointer"
     >
       <X class="h-5 w-5" aria-hidden="true" />
     </button>
@@ -219,9 +219,20 @@ function isActive(href: string): boolean {
         )
       );
 
+    const setDrawerBackgroundInert = (inert: boolean) => {
+      document.querySelectorAll<HTMLElement>('main, footer').forEach((el) => {
+        if (inert) {
+          el.setAttribute('inert', '');
+        } else {
+          el.removeAttribute('inert');
+        }
+      });
+    };
+
     const openDrawer = () => {
       drawer.hidden = false;
       backdrop.classList.remove('hidden');
+      setDrawerBackgroundInert(true);
       openBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       document.documentElement.dataset.navOpen = 'true';
@@ -231,6 +242,7 @@ function isActive(href: string): boolean {
     const closeDrawer = () => {
       drawer.hidden = true;
       backdrop.classList.add('hidden');
+      setDrawerBackgroundInert(false);
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       delete document.documentElement.dataset.navOpen;

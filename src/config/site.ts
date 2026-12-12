@@ -76,7 +76,7 @@ export const SITE = {
   contactFormEndpoint: undefined as string | undefined,
   // TODO: OWNER_INPUT — set calendlyUrl (e.g., 'https://calendly.com/...') to display the "Book a 20-min Intro Call" CTA.
   calendlyUrl: undefined as string | undefined,
-  defaultSiteUrl: 'https://vyquochuy-portfolio.pages.dev',
+  defaultSiteUrl: 'https://vyquochuy.github.io',
   defaultDescription:
     'Portfolio and engineering case studies of Vy Quoc Huy — Backend & AI Systems Engineer building reliable Python/TypeScript backends, evaluated AI agent workflows, and zero-knowledge security applications.',
   // TODO: OWNER_INPUT — set cvUrl to '/cv.pdf' (and cv.available to true) once public/cv.pdf is uploaded.

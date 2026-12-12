@@ -75,6 +75,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -92,6 +93,18 @@
     line-height: 1.65;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
+  }
+
+  [id],
+  section,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: 5rem;
   }
 
   h1,

@@ -7,7 +7,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
 export default defineConfig({
   output: 'static',
-  site: process.env.SITE_URL ?? 'https://vyquochuy-portfolio.pages.dev',
+  site: process.env.SITE_URL ?? 'https://vyquochuy.github.io',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
   markdown: {
