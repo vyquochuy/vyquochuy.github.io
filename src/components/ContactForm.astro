@@ -3,7 +3,12 @@ import { Calendar, Send } from 'lucide-astro';
 import { SITE } from '@/config/site';
 import SocialLinks from './SocialLinks.astro';
 
-const endpoint = SITE.contactFormEndpoint ?? '';
+const endpoint =
+  SITE.contactFormEndpoint ??
+  import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ??
+  '';
+const calendlyUrl =
+  SITE.calendlyUrl ?? import.meta.env.PUBLIC_CALENDLY_URL ?? '';
 const isConfigured = Boolean(endpoint);
 ---
 
@@ -124,9 +129,9 @@ const isConfigured = Boolean(endpoint);
       </button>
 
       {
-        SITE.calendlyUrl && (
+        calendlyUrl && (
           <a
-            href={SITE.calendlyUrl}
+            href={calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-base px-4 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-elevated"
@@ -147,8 +152,8 @@ const isConfigured = Boolean(endpoint);
 
     {
       !isConfigured && (
-        <p class="font-mono text-xs text-ink-muted">
-          Form endpoint not yet configured (TODO: OWNER_INPUT — set <code>SITE.contactFormEndpoint</code>). You can also connect via LinkedIn or GitHub below.
+        <p class="text-xs text-ink-muted">
+          Direct form submissions are not yet enabled — please reach out via LinkedIn or GitHub below.
         </p>
       )
     }
